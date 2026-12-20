@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cegah Kesalahpahaman dengan Paham Berkomunikasi! — Poster Interaktif BK SMA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (playful headers) & Plus Jakarta Sans (clean readable body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: '#D9E9D0',
+            blush: '#F5B8C8',
+            frangipani: '#FFF0A8',
+            softrose: '#FCE9E8',
+            tropical: '#497653',
+            tropicalDark: '#2E4F36',
+            ivory: '#FFFAF0',
+            forestText: '#233628',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            poster: '0 24px 60px -15px rgba(73, 118, 83, 0.22)',
+            card: '0 6px 20px -4px rgba(73, 118, 83, 0.12)',
+            cardHover: '0 14px 28px -6px rgba(73, 118, 83, 0.24)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #DCE9D5;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(245, 184, 200, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 88% 28%, rgba(255, 240, 168, 0.45) 0%, transparent 36%),
+        radial-gradient(circle at 15% 65%, rgba(255, 240, 168, 0.35) 0%, transparent 35%),
+        radial-gradient(circle at 85% 88%, rgba(245, 184, 200, 0.35) 0%, transparent 35%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #233628;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Subtle Balinese Poleng & Ukiran inspired border strip */
+    .balinese-border-strip {
+      height: 10px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #497653 0px,
+        #497653 14px,
+        #F5B8C8 14px,
+        #F5B8C8 28px,
+        #FFF0A8 28px,
+        #FFF0A8 42px,
+        #D9E9D0 42px,
+        #D9E9D0 56px
+      );
+      opacity: 0.85;
+    }
+
+    .balinese-divider-pattern {
+      background-image: radial-gradient(#497653 1.2px, transparent 1.2px);
+      background-size: 12px 12px;
+    }
+
+    /* Interactive Clickable Element Styling */
+    .clickable-item {
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease,
+                  background-color 0.24s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .clickable-item:hover {
+      transform: translateY(-4px) scale(1.012);
+      box-shadow: 0 14px 28px -6px rgba(73, 118, 83, 0.25);
+    }
+
+    .clickable-item:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* Gentle floating animation for decorative frangipani */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    .float-slow {
+      animation: gentleFloat 5.5s ease-in-out infinite;
+    }
+    .float-slow-reverse {
+      animation: gentleFloat 6.2s ease-in-out infinite reverse;
+    }
+
+    /* Modal Smooth Transition */
+    #info-modal {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    #info-modal.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #info-modal.modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #modal-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #info-modal.modal-hidden #modal-card {
+      transform: translateY(22px) scale(0.96);
+      opacity: 0;
+    }
+    #info-modal.modal-visible #modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar for Modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 7px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: #FCE9E8;
+      border-radius: 999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #F5B8C8;
+      border-radius: 999px;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb:hover {
+      background: #497653;
+    }
+
+    /* Pulse micro badge */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .tap-badge {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="py-4 px-2 sm:py-8 sm:px-4 md:px-6 antialiased">
+
+  <!-- Reusable SVG Definitions (Balinese Frangipani / Bunga Kamboja, Tropical Leaves, Ornaments) -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Pink Balinese Frangipani Flower (Kamboja Merah Muda dengan Tengah Kuning) -->
+      <g id="kamboja-pink">
+        <g transform="translate(50,50)">
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#F5B8C8" stroke="#E598AE" stroke-width="1.2" transform="rotate(0)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#F7C4D2" stroke="#E598AE" stroke-width="1.2" transform="rotate(72)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#F5B8C8" stroke="#E598AE" stroke-width="1.2" transform="rotate(144)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#F7C4D2" stroke="#E598AE" stroke-width="1.2" transform="rotate(216)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#F5B8C8" stroke="#E598AE" stroke-width="1.2" transform="rotate(288)" />
+          <!-- Inner Yellow Glow -->
+          <circle cx="0" cy="0" r="13" fill="#FFF0A8" />
+          <circle cx="0" cy="0" r="7" fill="#F7D154" />
+          <circle cx="0" cy="0" r="2.5" fill="#497653" opacity="0.6" />
+        </g>
+      </g>
+
+      <!-- Creamy White-Yellow Balinese Frangipani Flower (Kamboja Putih Kekuningan) -->
+      <g id="kamboja-ivory">
+        <g transform="translate(50,50)">
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#FFFAF0" stroke="#E8DCA8" stroke-width="1.3" transform="rotate(18)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#FFF9E6" stroke="#E8DCA8" stroke-width="1.3" transform="rotate(90)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#FFFAF0" stroke="#E8DCA8" stroke-width="1.3" transform="rotate(162)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#FFF9E6" stroke="#E8DCA8" stroke-width="1.3" transform="rotate(234)" />
+          <path d="M0,0 C-14,-16 -12,-40 3,-44 C17,-47 22,-25 8,-6 Z" fill="#FFFAF0" stroke="#E8DCA8" stroke-width="1.3" transform="rotate(306)" />
+          <!-- Warm Frangipani Yellow Center -->
+          <circle cx="0" cy="0" r="14" fill="#FFF0A8" />
+          <circle cx="0" cy="0" r="8" fill="#F5C842" />
+          <circle cx="0" cy="0" r="2.5" fill="#497653" opacity="0.65" />
+        </g>
+      </g>
+
+      <!-- Tropical Balinese Leaf Cluster -->
+      <g id="tropical-leaf">
+        <path d="M10,85 Q25,25 85,12 Q65,68 10,85 Z" fill="#497653" />
+        <path d="M10,85 Q46,48 85,12" stroke="#D9E9D0" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M32,63 L28,44 M46,50 L43,31 M60,36 L58,21 M36,65 L54,60 M49,52 L67,46" stroke="#D9E9D0" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+      </g>
+
+      <!-- Simplified Balinese Corner Filigree (Ukiran Bali Modern Minimalis) -->
+      <g id="bali-ornament">
+        <path d="M4,4 L48,4 C34,4 26,12 26,24 C26,16 18,12 12,18 C18,22 14,32 6,28 C12,38 4,44 4,52 Z" fill="none" stroke="#497653" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+        <circle cx="14" cy="14" r="2.5" fill="#F5B8C8" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SINGLE VERTICAL INFOGRAPHIC POSTER CANVAS                        -->
+  <!-- ===================================================================== -->
+  <main id="poster-canvas" class="max-w-[960px] mx-auto bg-ivory rounded-[32px] shadow-poster border-4 border-tropical/30 overflow-hidden relative">
+
+    <!-- Top Balinese Decorative Strip -->
+    <div class="balinese-border-strip w-full"></div>
+
+    <!-- Corner Botanical & Balinese Ornaments -->
+    <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-3 left-2 pointer-events-none z-10" viewBox="0 0 60 60">
+      <use href="#bali-ornament" />
+    </svg>
+    <svg class="w-16 h-16 sm:w-24 sm:h-24 absolute top-3 right-2 pointer-events-none z-10 scale-x-[-1]" viewBox="0 0 60 60">
+      <use href="#bali-ornament" />
+    </svg>
+
+    <!-- =================================================================== -->
+    <!-- POSTER HERO HEADER                                                  -->
+    <!-- =================================================================== -->
+    <header class="relative pt-8 pb-7 px-5 sm:px-10 md:px-12 bg-gradient-to-b from-sage/75 via-ivory to-ivory border-b-2 border-dashed border-tropical/25 overflow-hidden">
+      <!-- Floating Decorative Frangipani & Tropical Leaves -->
+      <svg class="w-20 h-20 sm:w-28 sm:h-28 absolute -top-3 -left-3 opacity-90 pointer-events-none float-slow" viewBox="0 0 100 100">
+        <use href="#tropical-leaf" transform="rotate(15 50 50)" />
+        <use href="#kamboja-pink" transform="translate(14,14) scale(0.75)" />
+      </svg>
+      <svg class="w-20 h-20 sm:w-28 sm:h-28 absolute -top-2 -right-3 opacity-90 pointer-events-none float-slow-reverse" viewBox="0 0 100 100">
+        <use href="#tropical-leaf" transform="scale(-1,1) translate(-100,0) rotate(12 50 50)" />
+        <use href="#kamboja-ivory" transform="translate(10,16) scale(0.75)" />
+      </svg>
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute bottom-3 left-6 opacity-75 pointer-events-none hidden sm:block" viewBox="0 0 100 100">
+        <use href="#kamboja-ivory" />
+      </svg>
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute bottom-3 right-6 opacity-75 pointer-events-none hidden sm:block" viewBox="0 0 100 100">
+        <use href="#kamboja-pink" />
+      </svg>
+
+      <div class="relative z-10 text-center max-w-3xl mx-auto">
+        <!-- Top Educational Pill -->
+        <div class="inline-flex items-center gap-2 bg-frangipani border border-tropical/30 text-tropicalDark px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-4">
+          <span>🌺</span>
+          <span>MEDIA PEMBELAJARAN BIMBINGAN DAN KONSELING • SMA</span>
+          <span>🌿</span>
+        </div>
+
+        <!-- Main Poster Headline -->
+        <h1 class="font-display text-3xl sm:text-4xl md:text-[44px] font-bold text-tropical leading-[1.15] tracking-tight drop-shadow-sm">
+          CEGAH KESALAHPAHAMAN DENGAN PAHAM BERKOMUNIKASI!
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-2.5 text-base sm:text-lg md:text-xl font-semibold text-tropicalDark/90 bg-blush/45 inline-block px-5 py-1.5 rounded-2xl border border-blush">
+          A Guide to Effective Interpersonal Communication for Healthy Friendships
+        </p>
+
+        <!-- Interactive Instruction Banner -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-2">
+          <div class="tap-badge inline-flex items-center gap-2 bg-tropical text-ivory px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-md">
+            <svg class="w-4 h-4 text-frangipani" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+            </svg>
+            <span>Poster Interaktif: Klik kartu, ikon, atau ilustrasi mana saja untuk membaca materi lengkap!</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- POSTER BODY: 6 STRUCTURED INTERACTIVE SECTIONS                      -->
+    <!-- =================================================================== -->
+    <div class="px-4 sm:px-8 md:px-10 py-7 space-y-9">
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 1 — WHAT IS INTERPERSONAL COMMUNICATION?                   -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-1-title" class="bg-sage/55 rounded-[28px] p-5 sm:p-7 border-2 border-tropical/25 shadow-card relative overflow-hidden">
+        <!-- Section Corner Floral -->
+        <svg class="w-14 h-14 absolute -top-2 -right-2 opacity-85 pointer-events-none" viewBox="0 0 100 100">
+          <use href="#kamboja-pink" />
+        </svg>
+
+        <!-- Section Header -->
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="bg-tropical text-frangipani font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full shadow-sm">
+            BAGIAN 1
+          </span>
+          <h2 id="sec-1-title" class="font-display text-2xl sm:text-[28px] font-bold text-tropical leading-tight">
+            What Is Interpersonal Communication?
+          </h2>
+        </div>
+
+        <!-- Top Grid: Definition + Clickable Illustration of 2 SMA Students Talking -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-6">
+          <!-- Definition Box -->
+          <div class="md:col-span-7 bg-ivory/95 rounded-2xl p-4 sm:p-5 border border-tropical/20 shadow-sm">
+            <p class="text-sm sm:text-base leading-relaxed text-forestText font-medium">
+              <strong class="text-tropical font-bold">Komunikasi interpersonal</strong> adalah proses pertukaran pesan secara timbal balik antara individu yang saling berhubungan dan saling memengaruhi, baik melalui <span class="bg-frangipani/80 px-1.5 py-0.5 rounded font-semibold">kata-kata</span> maupun <span class="bg-blush/60 px-1.5 py-0.5 rounded font-semibold">bahasa nonverbal</span>.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="openModal('sevenElements')" class="clickable-item inline-flex items-center gap-2 bg-tropical hover:bg-tropicalDark text-ivory text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm">
+                <span>🌺</span>
+                <span>Lihat 7 Unsur Komunikasi Interpersonal</span>
+                <span class="bg-frangipani text-tropicalDark text-[11px] px-2 py-0.5 rounded-full">Klik</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Clickable Illustration: Two SMA Students Communicating -->
+          <div onclick="openModal('interpersonalDef')" role="button" tabindex="0" aria-label="Klik ilustrasi dua siswa SMA berkomunikasi"
+               class="md:col-span-5 clickable-item bg-softrose rounded-2xl p-3.5 border-2 border-blush text-center group">
+            <div class="flex justify-between items-center mb-1 px-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-tropical">Ilustrasi Interaktif</span>
+              <span class="text-[11px] bg-frangipani text-tropicalDark font-bold px-2 py-0.5 rounded-full group-hover:bg-tropical group-hover:text-ivory transition-colors">Klik Penjelasan</span>
+            </div>
+            <!-- Custom SVG: 2 Expressive SMA Students in Uniform Talking Warmly -->
+            <svg viewBox="0 0 300 155" class="w-full h-36 mx-auto">
+              <!-- Soft Decorative Backdrop -->
+              <ellipse cx="150" cy="138" rx="125" ry="12" fill="#D9E9D0" />
+              <use href="#kamboja-ivory" transform="translate(12,8) scale(0.42)" />
+              <use href="#kamboja-pink" transform="translate(248,10) scale(0.42)" />
+
+              <!-- Speech Waves Between Students -->
+              <path d="M126,56 Q150,42 174,56" fill="none" stroke="#497653" stroke-width="2.5" stroke-dasharray="4 4" />
+              <path d="M174,74 Q150,88 126,74" fill="none" stroke="#E57A96" stroke-width="2.5" stroke-dasharray="4 4" />
+              <circle cx="150" cy="65" r="11" fill="#FFF0A8" stroke="#497653" stroke-width="1.5" />
+              <text x="150" y="69" text-anchor="middle" font-size="11" fill="#497653" font-weight="bold">⇄</text>
+
+              <!-- Student Left (Female SMA Student with Hijab/Hair & Grey-White Uniform) -->
+              <g transform="translate(42, 18)">
+                <!-- Body / Uniform -->
+                <path d="M16,118 C16,92 64,92 64,118 Z" fill="#FFFFFF" stroke="#497653" stroke-width="2" />
+                <path d="M22,118 L26,98 L54,98 L58,118 Z" fill="#8FA399" />
+                <!-- Collar & Tie -->
+                <polygon points="34,94 40,104 46,94" fill="#F5B8C8" />
+                <!-- Hair Back -->
+                <path d="M18,52 C14,24 66,24 62,52 L66,84 L14,84 Z" fill="#3B2F2F" />
+                <!-- Face -->
+                <circle cx="40" cy="56" r="21" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.5" />
+                <!-- Bangs -->
+                <path d="M20,50 Q40,34 60,50 Q52,32 40,32 Q28,32 20,50 Z" fill="#3B2F2F" />
+                <!-- Expressive Eyes & Smile -->
+                <circle cx="33" cy="55" r="2.4" fill="#233628" />
+                <circle cx="47" cy="55" r="2.4" fill="#233628" />
+                <circle cx="29" cy="61" r="3" fill="#F5B8C8" opacity="0.7" />
+                <circle cx="51" cy="61" r="3" fill="#F5B8C8" opacity="0.7" />
+                <path d="M35,63 Q40,69 45,63" fill="none" stroke="#233628" stroke-width="2" stroke-linecap="round" />
+                <!-- Friendly Hand Gesture -->
+                <circle cx="67" cy="96" r="6" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.2" />
+              </g>
+
+              <!-- Student Right (Male SMA Student in White-Grey Uniform) -->
+              <g transform="translate(178, 18)">
+                <!-- Body / Uniform -->
+                <path d="M16,118 C16,92 64,92 64,118 Z" fill="#FFFFFF" stroke="#497653" stroke-width="2" />
+                <path d="M24,118 L27,100 L53,100 L56,118 Z" fill="#8FA399" />
+                <polygon points="35,94 40,105 45,94" fill="#497653" />
+                <!-- Hair -->
+                <path d="M19,52 C18,27 62,27 61,52 C56,42 24,42 19,52 Z" fill="#2B2626" />
+                <!-- Face -->
+                <circle cx="40" cy="56" r="21" fill="#F3C6AE" stroke="#D19D82" stroke-width="1.5" />
+                <path d="M19,48 Q35,30 61,47 Q54,28 40,28 Q24,28 19,48 Z" fill="#2B2626" />
+                <!-- Expressive Eyes & Smile -->
+                <circle cx="33" cy="55" r="2.4" fill="#233628" />
+                <circle cx="47" cy="55" r="2.4" fill="#233628" />
+                <path d="M35,63 Q40,68 45,63" fill="none" stroke="#233628" stroke-width="2" stroke-linecap="round" />
+                <!-- Listening/Replying Hand -->
+                <circle cx="13" cy="96" r="6" fill="#F3C6AE" stroke="#D19D82" stroke-width="1.2" />
+              </g>
+            </svg>
+            <p class="text-xs font-semibold text-tropicalDark mt-1">Pertukaran Pesan Timbal Balik & Saling Memengaruhi</p>
+          </div>
+        </div>
+
+        <!-- 4 Core Elements Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+          <!-- 1. Two-Way -->
+          <div onclick="openModal('twoWay')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-4 border-2 border-tropical/25 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-sage flex items-center justify-center text-tropical font-bold text-lg">⇄</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tropical">1. Two-Way Communication</h3>
+              <p class="text-xs sm:text-[13px] text-forestText/90 mt-1 leading-snug">Komunikasi berlangsung secara timbal balik antara pengirim dan penerima.</p>
+            </div>
+          </div>
+
+          <!-- 2. Verbal -->
+          <div onclick="openModal('verbal')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-4 border-2 border-blush flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-blush/60 flex items-center justify-center text-tropicalDark font-bold text-lg">💬</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tropical">2. Verbal Communication</h3>
+              <p class="text-xs sm:text-[13px] text-forestText/90 mt-1 leading-snug">Pesan disampaikan melalui kata-kata, baik secara lisan maupun tulisan.</p>
+            </div>
+          </div>
+
+          <!-- 3. Nonverbal -->
+          <div onclick="openModal('nonverbal')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-4 border-2 border-tropical/25 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-frangipani flex items-center justify-center text-tropicalDark font-bold text-lg">😊</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tropical">3. Nonverbal Communication</h3>
+              <p class="text-xs sm:text-[13px] text-forestText/90 mt-1 leading-snug">Pesan melalui ekspresi wajah, gerakan tubuh, kontak mata, dan intonasi.</p>
+            </div>
+          </div>
+
+          <!-- 4. Context Matters -->
+          <div onclick="openModal('contextMatters')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-4 border-2 border-blush flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="w-10 h-10 rounded-xl bg-softrose border border-blush flex items-center justify-center text-tropicalDark font-bold text-lg">🎯</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-tropical">4. Context Matters</h3>
+              <p class="text-xs sm:text-[13px] text-forestText/90 mt-1 leading-snug">Makna pesan dipengaruhi situasi, suasana hati, dan hubungan antarindividu.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Interactive Dialogue Comparison: "Kamu sudah mengerjakan tugas?" -> "Sudah." -->
+        <div onclick="openModal('intonationCase')" role="button" tabindex="0"
+             class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-blush text-tropicalDark text-xs font-extrabold px-3 py-1 rounded-full">CONTOH KONTEKS & INTONASI</span>
+              <span class="text-xs sm:text-sm font-bold text-tropical">Kalimat sama, makna bisa berbeda!</span>
+            </div>
+            <span class="text-xs font-bold text-tropical underline">Klik untuk bedah maknanya →</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+            <!-- Question Bubble -->
+            <div class="md:col-span-4 bg-sage/60 rounded-xl p-3 border border-tropical/20">
+              <p class="text-[11px] font-bold text-tropical uppercase">Siswa A bertanya:</p>
+              <p class="text-sm sm:text-base font-bold text-forestText mt-0.5">"Kamu sudah mengerjakan tugas?"</p>
+            </div>
+
+            <!-- 3 Contrasting Expressions for "Sudah." -->
+            <div class="md:col-span-8 grid grid-cols-3 gap-2 sm:gap-3">
+              <div class="bg-sage/45 rounded-xl p-2.5 text-center border border-tropical/20">
+                <div class="text-2xl mb-1">😄</div>
+                <p class="font-display font-bold text-sm text-tropical">"Sudah!"</p>
+                <p class="text-[11px] text-forestText/85 leading-tight mt-0.5">Ramah & lega (siap diskusi)</p>
+              </div>
+              <div class="bg-frangipani/65 rounded-xl p-2.5 text-center border border-tropical/20">
+                <div class="text-2xl mb-1">😐</div>
+                <p class="font-display font-bold text-sm text-tropicalDark">"Sudah."</p>
+                <p class="text-[11px] text-forestText/85 leading-tight mt-0.5">Datar / lelah (kurang tidur)</p>
+              </div>
+              <div class="bg-softrose rounded-xl p-2.5 text-center border border-blush">
+                <div class="text-2xl mb-1">😤</div>
+                <p class="font-display font-bold text-sm text-tropicalDark">"Sudah."</p>
+                <p class="text-[11px] text-forestText/85 leading-tight mt-0.5">Ketus / terburu-buru (lagi stres)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 2 — RECOGNIZE THE MISUNDERSTANDINGS!                       -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-2-title" class="bg-softrose/85 rounded-[28px] p-5 sm:p-7 border-2 border-blush shadow-card relative overflow-hidden">
+        <svg class="w-14 h-14 absolute -top-2 -left-2 opacity-85 pointer-events-none" viewBox="0 0 100 100">
+          <use href="#kamboja-ivory" />
+        </svg>
+
+        <!-- Section Header + Quote Banner -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="bg-blush text-tropicalDark font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full border border-tropical/20">
+              BAGIAN 2
+            </span>
+            <h2 id="sec-2-title" class="font-display text-2xl sm:text-[28px] font-bold text-tropical leading-tight">
+              Recognize the Misunderstandings!
+            </h2>
+          </div>
+
+          <div class="bg-frangipani border border-tropical/30 px-4 py-1.5 rounded-2xl shadow-sm self-start md:self-auto">
+            <p class="font-display font-bold text-xs sm:text-sm text-tropicalDark">
+              ✨ "Not Every Message Means What You Think!"
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Illustration Strip of SMA Friendship Misunderstanding -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-5">
+          <!-- SVG Illustration: Student Confused Looking at Phone Chat "Oke" -->
+          <div onclick="openModal('misinterpreted')" role="button" tabindex="0"
+               class="md:col-span-4 clickable-item bg-ivory rounded-2xl p-3.5 border-2 border-blush text-center">
+            <svg viewBox="0 0 240 135" class="w-full h-32 mx-auto">
+              <ellipse cx="120" cy="122" rx="95" ry="9" fill="#FCE9E8" />
+              <!-- Student Character Looking Puzzled at Smartphone -->
+              <g transform="translate(30, 12)">
+                <path d="M14,106 C14,82 58,82 58,106 Z" fill="#FFFFFF" stroke="#497653" stroke-width="2" />
+                <path d="M16,46 C14,22 58,22 56,46 L60,76 L12,76 Z" fill="#3B2F2F" />
+                <circle cx="36" cy="48" r="19" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.5" />
+                <path d="M18,43 Q36,28 54,43 Q47,26 36,26 Q25,26 18,43 Z" fill="#3B2F2F" />
+                <!-- Worried eyebrows & eyes -->
+                <path d="M26,42 L33,44" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M46,42 L39,44" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="30" cy="48" r="2.2" fill="#233628" />
+                <circle cx="42" cy="48" r="2.2" fill="#233628" />
+                <path d="M32,57 Q36,53 40,57" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Holding Phone -->
+                <rect x="52" y="64" width="16" height="26" rx="3" fill="#497653" />
+                <rect x="54" y="67" width="12" height="19" rx="1.5" fill="#FFFAF0" />
+              </g>
+              <!-- Chat Bubble "Oke" & Question Marks -->
+              <g transform="translate(115, 22)">
+                <rect x="0" y="12" width="84" height="36" rx="12" fill="#D9E9D0" stroke="#497653" stroke-width="1.8" />
+                <text x="42" y="35" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="16" font-weight="bold" fill="#233628">"Oke"</text>
+                <circle cx="92" cy="14" r="12" fill="#FFF0A8" stroke="#497653" stroke-width="1.5" />
+                <text x="92" y="19" text-anchor="middle" font-size="14" font-weight="bold" fill="#497653">?</text>
+                <text x="20" y="70" font-size="10" fill="#497653" font-weight="bold">"Kok cuma Oke?"</text>
+                <text x="20" y="84" font-size="10" fill="#B54967" font-weight="bold">"Dia marah ya?"</text>
+              </g>
+            </svg>
+            <span class="text-[11px] font-bold text-tropical">Klik untuk pelajari salah tafsir chat</span>
+          </div>
+
+          <!-- 4 Misunderstanding Cards Grid -->
+          <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Card 1 -->
+            <div onclick="openModal('misinterpreted')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-2 border-tropical/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-tropical">1. MISINTERPRETED MESSAGES</span>
+                <span class="text-[10px] bg-blush/70 text-tropicalDark font-bold px-2 py-0.5 rounded-full">Klik</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText leading-snug">
+                Teman membalas chat hanya dengan kata <strong>"Oke"</strong>, lalu langsung dianggap sedang marah.
+              </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div onclick="openModal('hurtfulJokes')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-2 border-tropical/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-tropical">2. HURTFUL JOKES</span>
+                <span class="text-[10px] bg-blush/70 text-tropicalDark font-bold px-2 py-0.5 rounded-full">Klik</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText leading-snug">
+                Candaan yang dianggap lucu oleh seseorang ternyata membuat teman merasa dipermalukan.
+              </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div onclick="openModal('wrongAssumptions')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-2 border-tropical/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-tropical">3. WRONG ASSUMPTIONS</span>
+                <span class="text-[10px] bg-blush/70 text-tropicalDark font-bold px-2 py-0.5 rounded-full">Klik</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText leading-snug">
+                Teman yang biasanya aktif tiba-tiba diam di kelas, kemudian langsung dianggap sedang marah.
+              </p>
+            </div>
+
+            <!-- Card 4 -->
+            <div onclick="openModal('unclearComm')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-2 border-tropical/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-extrabold text-tropical">4. UNCLEAR COMMUNICATION</span>
+                <span class="text-[10px] bg-blush/70 text-tropicalDark font-bold px-2 py-0.5 rounded-full">Klik</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText leading-snug">
+                Pesan yang disampaikan terlalu singkat atau tidak lengkap sehingga menimbulkan penafsiran berbeda.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FACT vs ASSUMPTION vs FEELING Interactive Strip -->
+        <div onclick="openModal('factAssumptionFeeling')" role="button" tabindex="0"
+             class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical/30">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-display font-bold text-base sm:text-lg text-tropical flex items-center gap-2">
+              <span>🔍</span>
+              <span>Bedakan: FACT vs. ASSUMPTION vs. FEELING</span>
+            </h3>
+            <span class="text-xs bg-frangipani text-tropicalDark font-bold px-3 py-1 rounded-full">Klik untuk latihan memilah →</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- FACT -->
+            <div class="bg-sage/65 rounded-xl p-3.5 border border-tropical/25">
+              <span class="inline-block bg-tropical text-ivory text-[11px] font-extrabold px-2.5 py-0.5 rounded-md mb-1.5">FACT (Fakta)</span>
+              <p class="text-xs font-semibold text-tropicalDark">Hal yang benar-benar terjadi:</p>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1 italic">"Pesan teman belum dibalas selama beberapa jam."</p>
+            </div>
+
+            <!-- ASSUMPTION -->
+            <div class="bg-frangipani/80 rounded-xl p-3.5 border border-tropical/25">
+              <span class="inline-block bg-tropicalDark text-frangipani text-[11px] font-extrabold px-2.5 py-0.5 rounded-md mb-1.5">ASSUMPTION (Asumsi)</span>
+              <p class="text-xs font-semibold text-tropicalDark">Dugaan / penafsiran pribadi:</p>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1 italic">"Dia sengaja mengabaikanku."</p>
+            </div>
+
+            <!-- FEELING -->
+            <div class="bg-blush/55 rounded-xl p-3.5 border border-blush">
+              <span class="inline-block bg-ivory text-tropicalDark text-[11px] font-extrabold px-2.5 py-0.5 rounded-md border border-tropical/20 mb-1.5">FEELING (Perasaan)</span>
+              <p class="text-xs font-semibold text-tropicalDark">Perasaan yang muncul:</p>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1 italic">"Kecewa dan khawatir."</p>
+            </div>
+          </div>
+
+          <p class="mt-3 text-center text-xs sm:text-[13px] font-bold text-tropical bg-sage/40 py-1.5 px-3 rounded-xl">
+            💡 Ingat: Asumsi tidak selalu menggambarkan kenyataan!
+          </p>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 3 — DISCOVER THE COMMUNICATION BARRIERS!                   -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-3-title" class="bg-ivory rounded-[28px] p-5 sm:p-7 border-2 border-tropical/30 shadow-card relative">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-3">
+            <span class="bg-tropical text-ivory font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full">
+              BAGIAN 3
+            </span>
+            <h2 id="sec-3-title" class="font-display text-2xl sm:text-[28px] font-bold text-tropical leading-tight">
+              Discover the Communication Barriers!
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-tropicalDark bg-sage px-3 py-1 rounded-full">3 Hambatan Utama Komunikasi</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- 1. MECHANICAL BARRIERS -->
+          <div onclick="openModal('mechanicalBarriers')" role="button" tabindex="0"
+               class="clickable-item bg-sage/60 rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 flex flex-col justify-between">
+            <div>
+              <!-- Custom SVG: Broken Signal / Noisy Environment -->
+              <div class="bg-ivory rounded-xl p-3 mb-3 border border-tropical/15 flex items-center justify-center">
+                <svg viewBox="0 0 140 80" class="w-32 h-20">
+                  <!-- Signal Bars Broken -->
+                  <rect x="22" y="50" width="10" height="16" rx="2" fill="#497653" />
+                  <rect x="37" y="40" width="10" height="26" rx="2" fill="#497653" />
+                  <rect x="52" y="30" width="10" height="36" rx="2" fill="#D9E9D0" stroke="#497653" stroke-dasharray="3 2" />
+                  <rect x="67" y="20" width="10" height="46" rx="2" fill="#D9E9D0" stroke="#497653" stroke-dasharray="3 2" />
+                  <!-- Cross / Disconnected Warning -->
+                  <circle cx="102" cy="42" r="20" fill="#F5B8C8" />
+                  <path d="M94,34 L110,50 M110,34 L94,50" stroke="#233628" stroke-width="3" stroke-linecap="round" />
+                  <path d="M16,18 Q26,10 36,18" fill="none" stroke="#497653" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <h3 class="font-display font-bold text-lg text-tropical">1. Mechanical Barriers</h3>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2.5 leading-snug">
+                Hambatan sarana fisik, lingkungan, dan saluran teknis komunikasi.
+              </p>
+              <ul class="text-xs text-forestText/90 space-y-1 bg-ivory/80 p-2.5 rounded-xl">
+                <li>• Suasana kelas atau kantin terlalu bising</li>
+                <li>• Jaringan internet tidak stabil</li>
+                <li>• Voice note terputus / pesan tidak terkirim</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-tropical/15 flex items-center justify-between text-xs font-bold text-tropical">
+              <span>Pelajari solusi teknis</span>
+              <span class="bg-frangipani text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Detail →</span>
+            </div>
+          </div>
+
+          <!-- 2. SEMANTIC BARRIERS -->
+          <div onclick="openModal('semanticBarriers')" role="button" tabindex="0"
+               class="clickable-item bg-blush/40 rounded-2xl p-4 sm:p-5 border-2 border-blush flex flex-col justify-between">
+            <div>
+              <!-- Custom SVG: Confusing Speech Bubbles ("Terserah kamu") -->
+              <div class="bg-ivory rounded-xl p-3 mb-3 border border-blush flex items-center justify-center">
+                <svg viewBox="0 0 140 80" class="w-32 h-20">
+                  <rect x="10" y="10" width="74" height="32" rx="10" fill="#FFF0A8" stroke="#497653" stroke-width="1.6" />
+                  <text x="47" y="30" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#233628">"Terserah..."</text>
+                  <rect x="52" y="42" width="78" height="30" rx="10" fill="#FCE9E8" stroke="#E57A96" stroke-width="1.6" />
+                  <text x="91" y="61" text-anchor="middle" font-size="11" font-weight="bold" fill="#233628">Maksudnya?! 🤔</text>
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <h3 class="font-display font-bold text-lg text-tropical">2. Semantic Barriers</h3>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2.5 leading-snug">
+                Hambatan karena perbedaan pemaknaan kata, kalimat, istilah, atau ungkapan.
+              </p>
+              <ul class="text-xs text-forestText/90 space-y-1 bg-ivory/85 p-2.5 rounded-xl">
+                <li>• Kalimat "terserah kamu" bermakna ganda</li>
+                <li>• Penggunaan sindiran</li>
+                <li>• Bahasa gaul yang tidak dipahami semua</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-blush flex items-center justify-between text-xs font-bold text-tropical">
+              <span>Pelajari cara hindari ambigu</span>
+              <span class="bg-frangipani text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Detail →</span>
+            </div>
+          </div>
+
+          <!-- 3. HUMAN BARRIERS -->
+          <div onclick="openModal('humanBarriers')" role="button" tabindex="0"
+               class="clickable-item bg-frangipani/55 rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 flex flex-col justify-between">
+            <div>
+              <!-- Custom SVG: Student with Emotional / Internal Barrier -->
+              <div class="bg-ivory rounded-xl p-3 mb-3 border border-tropical/15 flex items-center justify-center">
+                <svg viewBox="0 0 140 80" class="w-32 h-20">
+                  <circle cx="70" cy="44" r="24" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.5" />
+                  <path d="M46,42 Q70,22 94,42 Q85,20 70,20 Q55,20 46,42 Z" fill="#2B2626" />
+                  <path d="M58,39 L65,42 M82,39 L75,42" stroke="#233628" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="62" cy="46" r="2.2" fill="#233628" />
+                  <circle cx="78" cy="46" r="2.2" fill="#233628" />
+                  <path d="M64,57 Q70,52 76,57" fill="none" stroke="#233628" stroke-width="2" stroke-linecap="round" />
+                  <!-- Emotion icons around -->
+                  <circle cx="28" cy="28" r="12" fill="#F5B8C8" />
+                  <text x="28" y="32" text-anchor="middle" font-size="12">😠</text>
+                  <circle cx="112" cy="28" r="12" fill="#D9E9D0" />
+                  <text x="112" y="32" text-anchor="middle" font-size="12">😟</text>
+                </svg>
+              </div>
+              <div class="flex items-center justify-between gap-1 mb-1.5">
+                <h3 class="font-display font-bold text-lg text-tropical">3. Human Barriers</h3>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2.5 leading-snug">
+                Hambatan yang berasal dari kondisi internal dan psikologis individu.
+              </p>
+              <ul class="text-xs text-forestText/90 space-y-1 bg-ivory/85 p-2.5 rounded-xl">
+                <li>• Emosi marah, kecewa, atau prasangka</li>
+                <li>• Takut ditolak oleh kelompok teman</li>
+                <li>• Pengalaman buruk & kurang percaya diri</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-tropical/15 flex items-center justify-between text-xs font-bold text-tropical">
+              <span>Pelajari cara mengatasinya</span>
+              <span class="bg-blush text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Detail →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 4 — FIVE KEYS TO EFFECTIVE COMMUNICATION! (CENTERPIECE)    -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-4-title" class="bg-gradient-to-br from-sage via-sage/80 to-softrose rounded-[30px] p-5 sm:p-8 border-[3px] border-tropical/40 shadow-poster relative overflow-hidden">
+        <!-- Decorative Frangipani Centerpiece Accents -->
+        <svg class="w-20 h-20 absolute -top-3 -right-3 opacity-90 pointer-events-none float-slow" viewBox="0 0 100 100">
+          <use href="#kamboja-pink" />
+        </svg>
+        <svg class="w-16 h-16 absolute -bottom-3 -left-3 opacity-90 pointer-events-none float-slow-reverse" viewBox="0 0 100 100">
+          <use href="#kamboja-ivory" />
+        </svg>
+
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <span class="inline-block bg-frangipani text-tropicalDark font-display font-bold text-xs sm:text-sm px-4 py-1 rounded-full border border-tropical/30 shadow-sm mb-2">
+            🌺 BAGIAN 4 • KUNCI UTAMA PERTEMANAN SEHAT 🌺
+          </span>
+          <h2 id="sec-4-title" class="font-display text-2xl sm:text-3xl md:text-[32px] font-bold text-tropical leading-tight">
+            Five Keys to Effective Communication!
+          </h2>
+          <p class="text-xs sm:text-sm text-forestText/90 mt-1.5 font-medium">
+            Lima pilar utama agar percakapan dengan teman berjalan hangat, jujur, dan saling menghargai. Klik setiap kunci untuk melihat panduan penerapannya!
+          </p>
+        </div>
+
+        <!-- 5 Interconnected Cards Layout (3 Top + 2 Centered Bottom on Desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Key 1: OPENNESS -->
+          <div onclick="openModal('keyOpenness')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="w-9 h-9 rounded-full bg-blush text-tropicalDark font-display font-bold flex items-center justify-center text-base shadow-sm">1</span>
+                <span class="text-[11px] font-bold bg-frangipani text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Kunci #1</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-tropical">OPENNESS <span class="text-sm font-semibold text-tropicalDark">— Be Honest!</span></h3>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1.5 leading-snug">
+                Kesediaan menyampaikan pikiran, perasaan, dan kebutuhan secara jujur serta menerima tanggapan orang lain.
+              </p>
+            </div>
+            <div class="mt-3 bg-softrose rounded-xl p-2.5 border border-blush/70 text-xs italic text-forestText">
+              "Aku sebenarnya kurang nyaman ketika ceritaku dibagikan kepada orang lain."
+            </div>
+          </div>
+
+          <!-- Key 2: EMPATHY -->
+          <div onclick="openModal('keyEmpathy')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-blush shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="w-9 h-9 rounded-full bg-frangipani text-tropicalDark font-display font-bold flex items-center justify-center text-base shadow-sm">2</span>
+                <span class="text-[11px] font-bold bg-blush text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Kunci #2</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-tropical">EMPATHY <span class="text-sm font-semibold text-tropicalDark">— Understand Others!</span></h3>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1.5 leading-snug">
+                Kemampuan memahami perasaan, pengalaman, dan sudut pandang orang lain tanpa meremehkannya.
+              </p>
+            </div>
+            <div class="mt-3 bg-sage/55 rounded-xl p-2.5 border border-tropical/20 text-xs italic text-forestText">
+              "Aku bisa memahami kenapa kamu merasa kecewa. Mau cerita lebih lanjut?"
+            </div>
+          </div>
+
+          <!-- Key 3: SUPPORTIVENESS -->
+          <div onclick="openModal('keySupportiveness')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="w-9 h-9 rounded-full bg-sage text-tropicalDark font-display font-bold flex items-center justify-center text-base shadow-sm">3</span>
+                <span class="text-[11px] font-bold bg-frangipani text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Kunci #3</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-tropical">SUPPORTIVENESS <span class="text-sm font-semibold text-tropicalDark">— Make Others Feel Safe!</span></h3>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1.5 leading-snug">
+                Menciptakan suasana komunikasi yang aman, menghargai perasaan, dan tidak mempermalukan orang lain.
+              </p>
+            </div>
+            <div class="mt-3 bg-softrose rounded-xl p-2.5 border border-blush/70 text-xs italic text-forestText">
+              "Aku mau mendengarkan ceritamu. Kamu ingin aku mendengarkan saja atau membantu mencari solusi?"
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 2 Keys Centered -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 lg:max-w-[66%] lg:mx-auto">
+          <!-- Key 4: POSITIVENESS -->
+          <div onclick="openModal('keyPositiveness')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-blush shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="w-9 h-9 rounded-full bg-blush text-tropicalDark font-display font-bold flex items-center justify-center text-base shadow-sm">4</span>
+                <span class="text-[11px] font-bold bg-frangipani text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Kunci #4</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-tropical">POSITIVENESS <span class="text-sm font-semibold text-tropicalDark">— Choose Kind Words!</span></h3>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1.5 leading-snug">
+                Penggunaan bahasa yang santun, menghargai usaha, dan menyampaikan perbedaan pendapat tanpa merendahkan.
+              </p>
+            </div>
+            <div class="mt-3 bg-sage/55 rounded-xl p-2.5 border border-tropical/20 text-xs italic text-forestText">
+              "Terima kasih sudah menjelaskan. Sekarang aku lebih memahami maksudmu."
+            </div>
+          </div>
+
+          <!-- Key 5: EQUALITY -->
+          <div onclick="openModal('keyEquality')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical/30 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="w-9 h-9 rounded-full bg-frangipani text-tropicalDark font-display font-bold flex items-center justify-center text-base shadow-sm">5</span>
+                <span class="text-[11px] font-bold bg-blush text-tropicalDark px-2.5 py-0.5 rounded-full">Klik Kunci #5</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-tropical">EQUALITY <span class="text-sm font-semibold text-tropicalDark">— Everyone Deserves to Be Heard!</span></h3>
+              <p class="text-xs sm:text-[13px] text-forestText mt-1.5 leading-snug">
+                Setiap individu memiliki hak yang sama untuk menyampaikan pendapat dan memperoleh kesempatan berbicara.
+              </p>
+            </div>
+            <div class="mt-3 bg-softrose rounded-xl p-2.5 border border-blush/70 text-xs italic text-forestText">
+              "Aku sudah menyampaikan pendapatku. Sekarang aku ingin mendengar pendapatmu juga."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 5 — SPEAK, LISTEN & RESOLVE CONFLICTS!                     -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-5-title" class="bg-ivory rounded-[28px] p-5 sm:p-7 border-2 border-tropical/30 shadow-card relative">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-1.5">
+              <span class="bg-tropical text-frangipani font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full">
+                BAGIAN 5
+              </span>
+              <h2 id="sec-5-title" class="font-display text-2xl sm:text-[28px] font-bold text-tropical leading-tight">
+                Speak, Listen & Resolve Conflicts!
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-forestText/90 font-medium">
+              Panduan praktis menerapkan komunikasi interpersonal saat berdiskusi maupun menyelesaikan konflik pertemanan.
+            </p>
+          </div>
+
+          <!-- Clickable Illustration: Two Students Dialoguing & Resolving Conflict -->
+          <div onclick="openModal('conflictResolution')" role="button" tabindex="0"
+               class="clickable-item bg-sage/55 rounded-2xl px-4 py-2.5 border border-tropical/25 flex items-center gap-3 self-start md:self-auto">
+            <svg viewBox="0 0 110 64" class="w-24 h-14 shrink-0">
+              <circle cx="30" cy="24" r="13" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.3" />
+              <path d="M17,22 Q30,10 43,22" fill="#3B2F2F" />
+              <path d="M26,27 Q30,31 34,27" fill="none" stroke="#233628" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M14,56 C14,40 46,40 46,56 Z" fill="#FFFFFF" stroke="#497653" stroke-width="1.5" />
+
+              <circle cx="80" cy="24" r="13" fill="#F3C6AE" stroke="#D19D82" stroke-width="1.3" />
+              <path d="M67,22 Q80,10 93,22" fill="#2B2626" />
+              <path d="M76,27 Q80,31 84,27" fill="none" stroke="#233628" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M64,56 C64,40 96,40 96,56 Z" fill="#FFFFFF" stroke="#497653" stroke-width="1.5" />
+
+              <!-- Heart / Peace Bridge -->
+              <circle cx="55" cy="20" r="9" fill="#FFF0A8" stroke="#497653" stroke-width="1.2" />
+              <text x="55" y="24" text-anchor="middle" font-size="11">🤝</text>
+            </svg>
+            <div>
+              <p class="text-xs font-bold text-tropical">Dialog Damai</p>
+              <p class="text-[11px] text-forestText/80">Klik strategi di bawah</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Practical Strategy Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Strategy 1: ACTIVE LISTENING -->
+          <div onclick="openModal('activeListening')" role="button" tabindex="0"
+               class="clickable-item bg-sage/50 rounded-2xl p-4 sm:p-5 border-2 border-tropical/25 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-tropical text-ivory text-xs font-bold px-3 py-1 rounded-full">1. ACTIVE LISTENING</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2.5">
+                Mendengarkan secara aktif dengan perhatian penuh terhadap isi pesan dan perasaan lawan bicara.
+              </p>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px] sm:text-xs text-forestText bg-ivory/90 p-3 rounded-xl border border-tropical/15">
+                <div>✓ Fokus saat teman bicara</div>
+                <div>✓ Jangan memotong</div>
+                <div>✓ Ajukan tanya terbuka</div>
+                <div>✓ Ulangi inti pesan</div>
+              </div>
+            </div>
+            <p class="mt-3 text-xs italic text-tropicalDark bg-ivory/75 p-2.5 rounded-xl border-l-4 border-tropical">
+              "Jadi kamu merasa kecewa karena tidak dilibatkan dalam keputusan kelompok, begitu?"
+            </p>
+          </div>
+
+          <!-- Strategy 2: ASSERTIVE COMMUNICATION -->
+          <div onclick="openModal('assertiveComm')" role="button" tabindex="0"
+               class="clickable-item bg-softrose/90 rounded-2xl p-4 sm:p-5 border-2 border-blush flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-blush text-tropicalDark text-xs font-extrabold px-3 py-1 rounded-full">2. ASSERTIVE COMMUNICATION</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2.5">
+                Berkomunikasi secara tegas tanpa menyerang atau merendahkan orang lain.
+              </p>
+              <!-- 3 Styles Mini Comparison -->
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-2">
+                <div class="bg-ivory/80 p-2 rounded-lg border border-tropical/15">
+                  <span class="font-bold text-gray-600 block">PASSIVE</span>
+                  <span class="text-[10px] leading-tight block mt-0.5">Memendam perasaan</span>
+                </div>
+                <div class="bg-ivory/80 p-2 rounded-lg border border-blush">
+                  <span class="font-bold text-rose-700 block">AGGRESSIVE</span>
+                  <span class="text-[10px] leading-tight block mt-0.5">Membentak / menyindir</span>
+                </div>
+                <div class="bg-frangipani p-2 rounded-lg border border-tropical">
+                  <span class="font-extrabold text-tropical block">ASSERTIVE ✓</span>
+                  <span class="text-[10px] leading-tight block mt-0.5 font-semibold">Jelas & menghargai</span>
+                </div>
+              </div>
+            </div>
+            <p class="mt-2 text-xs italic text-tropicalDark bg-ivory/90 p-2.5 rounded-xl border-l-4 border-blush">
+              "Saat kamu membagikan fotoku tanpa izin, aku merasa tidak nyaman. Aku ingin kamu meminta izin terlebih dahulu."
+            </p>
+          </div>
+
+          <!-- Strategy 3: CLARIFICATION & FACT CHECKING -->
+          <div onclick="openModal('clarificationChecking')" role="button" tabindex="0"
+               class="clickable-item bg-frangipani/50 rounded-2xl p-4 sm:p-5 border-2 border-tropical/25 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-tropicalDark text-frangipani text-xs font-bold px-3 py-1 rounded-full">3. CLARIFICATION & FACT CHECKING</span>
+                <span class="text-[11px] font-bold text-tropical bg-ivory px-2.5 py-0.5 rounded-full border border-tropical/20">Klik Detail</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2">
+                Memastikan makna pesan sebelum mengambil kesimpulan terburu-buru.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-tropicalDark">
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">1. Kenali fakta</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">2. Pisahkan asumsi</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">3. Sadari perasaan</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">4. Tanya netral</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">5. Pastikan paham</span>
+              </div>
+            </div>
+            <p class="mt-3 text-xs italic text-tropicalDark bg-ivory/90 p-2.5 rounded-xl border-l-4 border-tropical">
+              "Aku ingin memastikan maksud pesanmu tadi. Apakah kamu memang belum bisa memastikan jadwalnya?"
+            </p>
+          </div>
+
+          <!-- Strategy 4: EMOTIONAL REGULATION & CONFLICT RESOLUTION -->
+          <div onclick="openModal('emotionalRegulation')" role="button" tabindex="0"
+               class="clickable-item bg-sage/50 rounded-2xl p-4 sm:p-5 border-2 border-tropical/25 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-tropical text-ivory text-xs font-bold px-3 py-1 rounded-full">4. EMOTIONAL REGULATION & RESOLUTION</span>
+                <span class="text-[11px] font-bold text-tropical bg-frangipani px-2.5 py-0.5 rounded-full">Klik Detail</span>
+              </div>
+              <p class="text-xs sm:text-[13px] text-forestText font-medium mb-2">
+                Mengelola emosi sebelum & selama percakapan serta mencari solusi bersama (win-win solution).
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-tropicalDark">
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">1. Kenali emosi</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">2. Ambil jeda</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">3. Sampaikan jelas</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">4. Dengar teman</span>
+                <span class="bg-ivory px-2.5 py-1 rounded-lg">5. Win-win solution</span>
+              </div>
+            </div>
+            <p class="mt-3 text-xs italic text-tropicalDark bg-ivory/90 p-2.5 rounded-xl border-l-4 border-blush">
+              "Aku sedang merasa kesal dan takut mengatakan sesuatu yang menyakitimu. Aku butuh waktu sebentar untuk menenangkan diri. Bisakah kita membicarakannya lagi nanti?"
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- BAGIAN 6 — BUILD HEALTHY FRIENDSHIPS!                             -->
+      <!-- ================================================================= -->
+      <section aria-labelledby="sec-6-title" class="bg-gradient-to-b from-softrose/90 via-ivory to-sage/75 rounded-[30px] p-5 sm:p-8 border-2 border-tropical/35 shadow-card relative overflow-hidden">
+        <svg class="w-16 h-16 absolute top-2 right-2 opacity-85 pointer-events-none" viewBox="0 0 100 100">
+          <use href="#kamboja-ivory" />
+        </svg>
+
+        <div class="flex flex-wrap items-center gap-3 mb-5">
+          <span class="bg-blush text-tropicalDark font-display font-bold text-sm sm:text-base px-3.5 py-1 rounded-full border border-tropical/20">
+            BAGIAN 6
+          </span>
+          <h2 id="sec-6-title" class="font-display text-2xl sm:text-[28px] font-bold text-tropical leading-tight">
+            Build Healthy Friendships!
+          </h2>
+        </div>
+
+        <!-- Illustration of Happy Reconciled SMA Students + 3 Main Pillars -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-6">
+          <!-- Custom SVG: Group of Happy SMA Students Reconciled & Chatting -->
+          <div onclick="openModal('healthyHabits')" role="button" tabindex="0"
+               class="md:col-span-5 clickable-item bg-ivory rounded-2xl p-4 border-2 border-tropical/25 text-center">
+            <svg viewBox="0 0 280 140" class="w-full h-32 mx-auto">
+              <ellipse cx="140" cy="126" rx="120" ry="10" fill="#D9E9D0" />
+              <use href="#kamboja-pink" transform="translate(8,6) scale(0.4)" />
+              <use href="#kamboja-ivory" transform="translate(232,6) scale(0.4)" />
+
+              <!-- Student 1 (Left) -->
+              <g transform="translate(25, 22)">
+                <path d="M12,100 C12,76 52,76 52,100 Z" fill="#FFFFFF" stroke="#497653" stroke-width="1.8" />
+                <circle cx="32" cy="46" r="18" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.3" />
+                <path d="M14,44 Q32,26 50,44 L52,66 L12,66 Z" fill="#3B2F2F" />
+                <circle cx="32" cy="47" r="17" fill="#FAD7C3" />
+                <path d="M15,43 Q32,28 49,43 Q42,27 32,27 Q22,27 15,43 Z" fill="#3B2F2F" />
+                <circle cx="26" cy="47" r="2" fill="#233628" />
+                <circle cx="38" cy="47" r="2" fill="#233628" />
+                <path d="M27,54 Q32,59 37,54" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Student 2 (Center) -->
+              <g transform="translate(108, 16)">
+                <path d="M12,106 C12,80 54,80 54,106 Z" fill="#FFFFFF" stroke="#497653" stroke-width="1.8" />
+                <polygon points="28,82 33,92 38,82" fill="#F5B8C8" />
+                <circle cx="33" cy="48" r="18" fill="#F3C6AE" stroke="#D19D82" stroke-width="1.3" />
+                <path d="M15,43 Q33,24 51,43 Q44,25 33,25 Q21,25 15,43 Z" fill="#2B2626" />
+                <circle cx="27" cy="48" r="2" fill="#233628" />
+                <circle cx="39" cy="48" r="2" fill="#233628" />
+                <path d="M28,55 Q33,61 38,55" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Student 3 (Right) -->
+              <g transform="translate(192, 22)">
+                <path d="M12,100 C12,76 52,76 52,100 Z" fill="#FFFFFF" stroke="#497653" stroke-width="1.8" />
+                <path d="M14,46 C14,24 50,24 50,46 L52,74 L12,74 Z" fill="#F5B8C8" stroke="#E598AE" stroke-width="1.2" />
+                <circle cx="32" cy="48" r="16" fill="#FAD7C3" />
+                <circle cx="26" cy="48" r="2" fill="#233628" />
+                <circle cx="38" cy="48" r="2" fill="#233628" />
+                <path d="M27,54 Q32,59 37,54" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Sparkles / Harmony Hearts -->
+              <text x="86" y="34" font-size="14">🌸</text>
+              <text x="176" y="34" font-size="14">💛</text>
+            </svg>
+            <p class="text-xs font-bold text-tropical">Pertemanan Sehat & Saling Menghargai</p>
+          </div>
+
+          <!-- 3 Core Friendship Pillars -->
+          <div class="md:col-span-7 space-y-3">
+            <div onclick="openModal('healthyHabits')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-l-[6px] border-tropical shadow-sm flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-sage flex items-center justify-center font-display font-bold text-tropical shrink-0">1</span>
+              <div>
+                <h3 class="font-display font-bold text-base text-tropical">Communicate Clearly</h3>
+                <p class="text-xs sm:text-[13px] text-forestText">Sampaikan maksud, perasaan, dan kebutuhan secara jelas.</p>
+              </div>
+            </div>
+
+            <div onclick="openModal('healthyHabits')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-l-[6px] border-blush shadow-sm flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-blush/65 flex items-center justify-center font-display font-bold text-tropicalDark shrink-0">2</span>
+              <div>
+                <h3 class="font-display font-bold text-base text-tropical">Respect Each Other</h3>
+                <p class="text-xs sm:text-[13px] text-forestText">Hargai perbedaan pendapat, perasaan, dan batas pribadi.</p>
+              </div>
+            </div>
+
+            <div onclick="openModal('clarificationChecking')" role="button" tabindex="0" class="clickable-item bg-ivory rounded-2xl p-3.5 border-l-[6px] border-amber-400 shadow-sm flex items-start gap-3">
+              <span class="w-8 h-8 rounded-xl bg-frangipani flex items-center justify-center font-display font-bold text-tropicalDark shrink-0">3</span>
+              <div>
+                <h3 class="font-display font-bold text-base text-tropical">Clarify Before Judging</h3>
+                <p class="text-xs sm:text-[13px] text-forestText">Jangan terburu-buru menyimpulkan sesuatu sebelum mengetahui kenyataan yang sebenarnya.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Highlight Quote Card -->
+        <div class="bg-tropical text-ivory rounded-2xl p-5 sm:p-6 text-center shadow-md mb-6 relative overflow-hidden">
+          <p class="font-display text-lg sm:text-2xl font-bold text-frangipani tracking-wide">
+            "YOU DON'T HAVE TO THINK ALIKE TO UNDERSTAND EACH OTHER!"
+          </p>
+          <p class="text-xs sm:text-sm text-ivory/95 max-w-2xl mx-auto mt-2 leading-relaxed">
+            Pertemanan yang sehat tidak menuntut dua orang selalu memiliki pemikiran yang sama. Sampaikan maksud dengan jelas, dengarkan dengan sungguh-sungguh, hargai perasaan, dan klarifikasi pesan sebelum mengambil kesimpulan.
+          </p>
+          <div class="mt-3.5 inline-block bg-blush text-tropicalDark font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+            🌺 Understand More. Assume Less. Communicate Better! 🌺
+          </div>
+        </div>
+
+        <!-- 2 Mandatory Interactive Action Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Action Card 1: Healthy Communication Habits -->
+          <div onclick="openModal('healthyHabits')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-tropical flex items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-sage flex items-center justify-center text-2xl shrink-0">🌱</span>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-tropical">Healthy Communication Habits</h3>
+                <p class="text-xs text-forestText/90 mt-0.5">Kebiasaan komunikasi sehat sehari-hari di sekolah & pertemanan.</p>
+              </div>
+            </div>
+            <span class="bg-frangipani text-tropicalDark text-xs font-bold px-3 py-1.5 rounded-full shrink-0">Buka →</span>
+          </div>
+
+          <!-- Action Card 2: When Should You Ask for Help? -->
+          <div onclick="openModal('askForHelp')" role="button" tabindex="0"
+               class="clickable-item bg-ivory rounded-2xl p-4 sm:p-5 border-2 border-blush flex items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-11 h-11 rounded-2xl bg-blush/70 flex items-center justify-center text-2xl shrink-0">🛡️</span>
+              <div>
+                <h3 class="font-display font-bold text-base sm:text-lg text-tropical">When Should You Ask for Help?</h3>
+                <p class="text-xs text-forestText/90 mt-0.5">Kenali tanda situasi tidak aman & kapan harus menghubungi Guru BK.</p>
+              </div>
+            </div>
+            <span class="bg-blush text-tropicalDark text-xs font-bold px-3 py-1.5 rounded-full shrink-0">Buka →</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- COMPACT AUTHOR IDENTITY & E-BOOK REFERENCES FOOTER                  -->
+    <!-- =================================================================== -->
+    <footer class="bg-sage/85 border-t-2 border-tropical/25 px-5 sm:px-10 py-5 relative overflow-hidden">
+      <!-- Small Pink & Yellow Kamboja Ornaments Framing Footer -->
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute -bottom-2 left-2 opacity-90 pointer-events-none" viewBox="0 0 100 100">
+        <use href="#kamboja-pink" />
+      </svg>
+      <svg class="w-12 h-12 sm:w-16 sm:h-16 absolute -bottom-2 right-2 opacity-90 pointer-events-none" viewBox="0 0 100 100">
+        <use href="#kamboja-ivory" />
+      </svg>
+
+      <div class="max-w-3xl mx-auto text-center relative z-10">
+        <p class="text-xs sm:text-sm font-extrabold text-tropical tracking-wide uppercase">
+          Materi Bimbingan dan Konseling
+        </p>
+        <p class="text-xs sm:text-[13px] font-semibold text-forestText mt-0.5">
+          Topik: Komunikasi Interpersonal Efektif untuk Mencegah Kesalahpahaman dalam Pertemanan
+        </p>
+        <div class="mt-2 pt-2 border-t border-tropical/20 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-xs text-forestText/90">
+          <span>Disusun oleh: <strong class="text-tropicalDark">I Gusti Agung Ayu Dev Indreswari</strong></span>
+          <span class="hidden sm:inline">•</span>
+          <span>Program Studi Bimbingan dan Konseling, <strong class="text-tropicalDark">Universitas Pendidikan Ganesha</strong></span>
+        </div>
+
+        <!-- Clickable Reference Trigger -->
+        <div class="mt-3">
+          <button type="button" onclick="openModal('references')"
+                  class="clickable-item inline-flex items-center gap-1.5 bg-ivory hover:bg-frangipani text-tropicalDark border border-tropical/30 text-[11px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+            <span>📚</span>
+            <span>Sumber Materi & Referensi E-Book</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Balinese Decorative Strip -->
+    <div class="balinese-border-strip w-full"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- POP-UP / MODAL OVERLAY (SOFT ROSE #FCE9E8 + BALINESE FLORAL ACCENTS)   -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="modal-hidden fixed inset-0 z-50 bg-tropicalDark/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleBackdropClick(event)">
+
+    <div id="modal-card" class="bg-softrose w-full max-w-2xl max-h-[90vh] rounded-[28px] border-[3px] border-blush shadow-2xl flex flex-col overflow-hidden relative">
+      <!-- Decorative Kamboja in Modal Corners -->
+      <svg class="w-16 h-16 absolute -top-3 -left-3 opacity-85 pointer-events-none z-10" viewBox="0 0 100 100">
+        <use href="#kamboja-pink" />
+      </svg>
+      <svg class="w-16 h-16 absolute -bottom-3 -right-3 opacity-85 pointer-events-none z-10" viewBox="0 0 100 100">
+        <use href="#kamboja-ivory" />
+      </svg>
+
+      <!-- Modal Top Header -->
+      <div class="bg-ivory/95 px-5 sm:px-7 pt-5 pb-4 border-b-2 border-blush flex items-start justify-between gap-3 relative z-20">
+        <div>
+          <span id="modal-badge" class="inline-block bg-frangipani text-tropicalDark text-[11px] font-extrabold px-3 py-0.5 rounded-full border border-tropical/25 mb-1.5">
+            MATERI BK
+          </span>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-tropical leading-snug">
+            Judul Materi
+          </h3>
+        </div>
+
+        <!-- Top-Right Close Button (X) -->
+        <button type="button" onclick="closeModal()" aria-label="Tutup jendela materi"
+                class="w-10 h-10 rounded-full bg-blush/60 hover:bg-tropical hover:text-ivory text-tropicalDark font-bold text-lg flex items-center justify-center transition-colors shrink-0 shadow-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div id="modal-body" class="modal-scroll p-5 sm:p-7 overflow-y-auto space-y-4 text-sm sm:text-[15px] text-forestText leading-relaxed relative z-20">
+        <!-- Injected dynamically via JavaScript -->
+      </div>
+
+      <!-- Modal Bottom Action Bar ("Kembali ke Poster") -->
+      <div class="bg-ivory/95 px-5 sm:px-7 py-3.5 border-t-2 border-blush flex items-center justify-between gap-3 relative z-20">
+        <span class="text-xs text-tropicalDark/80 hidden sm:inline">Tekan <strong>Esc</strong> atau tombol di samping untuk kembali</span>
+        <button type="button" onclick="closeModal()"
+                class="w-full sm:w-auto ml-auto inline-flex items-center justify-center gap-2 bg-tropical hover:bg-tropicalDark text-ivory font-display font-bold text-sm px-5 py-2.5 rounded-full shadow-md transition-transform active:scale-95">
+          <span>← Kembali ke Poster</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: COMPLETE E-BOOK KNOWLEDGE BASE & INTERACTIVE MODAL ENGINE -->
+  <!-- ===================================================================== -->
+  <script>
+    // Helper SVG illustrations inside modals for visual warmth and consistency
+    const modalIllustrations = {
+      chatTalk: `
+        <div class="bg-ivory rounded-2xl p-3 border border-blush flex items-center justify-center">
+          <svg viewBox="0 0 260 95" class="w-56 h-20">
+            <circle cx="65" cy="36" r="18" fill="#FAD7C3" stroke="#D9A78C" stroke-width="1.4" />
+            <path d="M47,34 Q65,16 83,34" fill="#3B2F2F" />
+            <circle cx="59" cy="36" r="2" fill="#233628" /><circle cx="71" cy="36" r="2" fill="#233628" />
+            <path d="M60,43 Q65,48 70,43" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M44,86 C44,62 86,62 86,86 Z" fill="#D9E9D0" stroke="#497653" stroke-width="1.6" />
+
+            <rect x="102" y="18" width="56" height="24" rx="10" fill="#FFF0A8" stroke="#497653" stroke-width="1.5" />
+            <text x="130" y="34" text-anchor="middle" font-size="11" font-weight="bold" fill="#497653">Dialog ⇄</text>
+
+            <circle cx="195" cy="36" r="18" fill="#F3C6AE" stroke="#D19D82" stroke-width="1.4" />
+            <path d="M177,34 Q195,16 213,34" fill="#2B2626" />
+            <circle cx="189" cy="36" r="2" fill="#233628" /><circle cx="201" cy="36" r="2" fill="#233628" />
+            <path d="M190,43 Q195,48 200,43" fill="none" stroke="#233628" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M174,86 C174,62 216,62 216,86 Z" fill="#F5B8C8" stroke="#497653" stroke-width="1.6" />
+          </svg>
+        </div>`,
+      misunderstanding: `
+        <div class="bg-ivory rounded-2xl p-3 border border-blush flex items-center justify-center">
+          <svg viewBox="0 0 260 95" class="w-56 h-20">
+            <rect x="25" y="16" width="88" height="36" rx="12" fill="#FCE9E8" stroke="#E57A96" stroke-width="1.6" />
+            <text x="69" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#233628">Asumsi ≠ Fakta</text>
+            <text x="130" y="42" text-anchor="middle" font-size="18">🔍</text>
+            <rect x="148" y="16" width="88" height="36" rx="12" fill="#D9E9D0" stroke="#497653" stroke-width="1.6" />
+            <text x="192" y="38" text-anchor="middle" font-size="11" font-weight="bold" fill="#233628">Klarifikasi Yuk!</text>
+            <text x="130" y="76" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#497653">Tanyakan dengan tenang sebelum menyimpulkan</text>
+          </svg>
+        </div>`,
+      fiveKeys: `
+        <div class="bg-ivory rounded-2xl p-3 border border-blush flex items-center justify-center">
+          <svg viewBox="0 0 260 85" class="w-56 h-20">
+            <circle cx="42" cy="42" r="18" fill="#F5B8C8" /><text x="42" y="47" text-anchor="middle" font-size="14">💬</text>
+            <circle cx="86" cy="42" r="18" fill="#FFF0A8" /><text x="86" y="47" text-anchor="middle" font-size="14">💛</text>
+            <circle cx="130" cy="42" r="18" fill="#D9E9D0" /><text x="130" y="47" text-anchor="middle" font-size="14">🤝</text>
+            <circle cx="174" cy="42" r="18" fill="#F5B8C8" /><text x="174" y="47" text-anchor="middle" font-size="14">✨</text>
+            <circle cx="218" cy="42" r="18" fill="#FFF0A8" /><text x="218" y="47" text-anchor="middle" font-size="14">⚖️</text>
+          </svg>
+        </div>`,
+      safetyShield: `
+        <div class="bg-ivory rounded-2xl p-3 border border-blush flex items-center justify-center">
+          <svg viewBox="0 0 260 88" class="w-56 h-20">
+            <path d="M130,10 L162,22 L162,46 C162,64 148,76 130,82 C112,76 98,64 98,46 L98,22 Z" fill="#D9E9D0" stroke="#497653" stroke-width="2" />
+            <text x="130" y="52" text-anchor="middle" font-size="22">🛡️</text>
+            <text x="52" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#497653">Guru BK</text>
+            <text x="208" y="48" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#497653">Wali Kelas</text>
+          </svg>
+        </div>`
+    };
+
+    // Structured Modal Data matching every section of the e-book
+    const modalContentMap = {
+      interpersonalDef: {
+        badge: 'BAGIAN 1 • KONSEP DASAR',
+        title: 'Pengertian Komunikasi Interpersonal',
+        html: `
+          ${modalIllustrations.chatTalk}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan Materi</h4>
+            <p>Komunikasi interpersonal adalah proses pertukaran pesan secara timbal balik antara dua orang atau lebih yang saling berhubungan dan saling memengaruhi. Dalam pertemanan siswa SMA, komunikasi ini tidak hanya menyampaikan informasi tugas sekolah, tetapi juga membangun rasa percaya, kedekatan emosional, dan saling pengertian.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi Pertemanan SMA</h4>
+            <p>Saat jam istirahat, Raka melihat Dina duduk sendirian sambil menunduk. Raka menyapa dan menanyakan kabar Dina. Respons Dina—baik ucapan maupun ekspresi wajahnya—memengaruhi cara Raka bersikap selanjutnya.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Tips Praktis</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Sadari bahwa setiap ucapan dan sikap kita memberi dampak pada perasaan teman.</li>
+              <li>Selaraskan kata-kata dengan ekspresi wajah dan nada bicara yang ramah.</li>
+            </ul>
+          </div>`
+      },
+
+      twoWay: {
+        badge: 'BAGIAN 1 • UNSUR UTAMA',
+        title: '1. Two-Way Communication (Komunikasi Timbal Balik)',
+        html: `
+          ${modalIllustrations.chatTalk}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan Materi</h4>
+            <p>Komunikasi interpersonal bersifat <strong>dua arah (timbal balik)</strong>. Kedua pihak bergantian menjadi pengirim pesan (komunikator) dan penerima pesan (komunikan), serta memberikan umpan balik (feedback) secara langsung maupun tidak langsung.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi SMA</h4>
+            <p>Dalam diskusi kelompok, bukan hanya ketua kelompok yang berbicara terus-menerus, melainkan anggota lain juga diberi kesempatan menanggapi, bertanya, dan menyepakati pembagian tugas bersama.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Komunikasi yang Tepat</h4>
+            <p class="italic text-tropicalDark">"Menurutku bagian poster kita bagi dua ya. Kalau menurut kamu gimana, cocok nggak dengan pembagian ini?"</p>
+          </div>`
+      },
+
+      verbal: {
+        badge: 'BAGIAN 1 • UNSUR UTAMA',
+        title: '2. Verbal Communication (Komunikasi Verbal)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan Materi</h4>
+            <p>Komunikasi verbal adalah penyampaian pesan menggunakan <strong>kata-kata</strong>, baik secara <strong>lisan</strong> (berbicara langsung, telepon, voice note) maupun <strong>tulisan</strong> (chat WhatsApp, catatan, komentar media sosial).</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi SMA</h4>
+            <p>Mengirim pesan singkat di grup kelas: <em>"Besok kumpul jam 07.15 di depan perpustakaan bawa laptop ya."</em> Pemilihan kata yang jelas menghindarkan teman dari kebingungan.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Tips Praktis</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Gunakan kalimat yang spesifik, sopan, dan tidak ambigu saat mengirim chat.</li>
+              <li>Hindari singkatan berlebihan atau kata bernada menyindir di pesan teks.</li>
+            </ul>
+          </div>`
+      },
+
+      nonverbal: {
+        badge: 'BAGIAN 1 • UNSUR UTAMA',
+        title: '3. Nonverbal Communication (Komunikasi Nonverbal)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan Materi</h4>
+            <p>Komunikasi nonverbal adalah pesan yang disampaikan tanpa kata-kata, meliputi <strong>ekspresi wajah, kontak mata, postur tubuh, gerakan tangan, jarak fisik, serta intonasi/nada suara</strong>. Sering kali bahasa nonverbal lebih jujur menunjukkan perasaan seseorang.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi SMA</h4>
+            <p>Teman berkata <em>"Aku nggak apa-apa kok"</em>, tetapi suaranya pelan, matanya berkaca-kaca, dan bahunya menunduk. Bahasa nonverbalnya menunjukkan bahwa ia sebenarnya sedang sedih.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Tips Praktis</h4>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Perhatikan ekspresi dan nada suara teman, bukan hanya kata-katanya.</li>
+              <li>Tunjukkan perhatian dengan menatap lawan bicara dan tidak sibuk bermain HP saat teman bercerita.</li>
+            </ul>
+          </div>`
+      },
+
+      contextMatters: {
+        badge: 'BAGIAN 1 • UNSUR UTAMA',
+        title: '4. Context Matters (Konteks Sangat Menentukan)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan Materi</h4>
+            <p>Makna sebuah pesan sangat dipengaruhi oleh <strong>konteks</strong>: situasi tempat, waktu, suasana hati (mood), budaya, serta kedekatan hubungan antarindividu. Kalimat yang sama bisa terasa akrab atau justru menyinggung tergantung konteksnya.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi SMA</h4>
+            <p>Bercanda dengan suara keras saat jam istirahat di kantin tentu berbeda situasinya dibandingkan saat teman baru saja mendapat nilai ujian yang kurang memuaskan.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Tips Praktis</h4>
+            <p>Sebelum berbicara atau bercanda, perhatikan dulu: <em>"Apakah situasi dan suasana hati temanku sedang tepat?"</em></p>
+          </div>`
+      },
+
+      intonationCase: {
+        badge: 'BAGIAN 1 • STUDI KASUS INTONASI',
+        title: 'Satu Kata "Sudah." dengan Tiga Makna Berbeda',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Mengapa Maknanya Bisa Berbeda?</h4>
+            <p>Ketika Siswa A bertanya <em>"Kamu sudah mengerjakan tugas?"</em> dan Siswa B menjawab <em>"Sudah."</em>, kata verbalnya sama persis. Namun, <strong>intonasi suara</strong> dan <strong>ekspresi wajah</strong> mengubah makna pesannya:</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="bg-sage/70 rounded-xl p-3.5 border border-tropical/20">
+              <p class="font-bold text-tropical">😄 1. Intonasi Ramah & Antusias ("Sudah!")</p>
+              <p class="text-xs sm:text-sm mt-0.5">Menandakan siswa B merasa lega, terbuka untuk berdiskusi, atau siap membantu jika teman kesulitan.</p>
+            </div>
+            <div class="bg-frangipani/80 rounded-xl p-3.5 border border-tropical/20">
+              <p class="font-bold text-tropicalDark">😐 2. Intonasi Datar ("Sudah.")</p>
+              <p class="text-xs sm:text-sm mt-0.5">Bisa jadi siswa B sedang lelah, mengantuk, atau kurang fokus—bukan berarti marah kepada siswa A.</p>
+            </div>
+            <div class="bg-ivory rounded-xl p-3.5 border border-blush">
+              <p class="font-bold text-tropicalDark">😤 3. Intonasi Ketus / Terburu-buru ("Sudah.")</p>
+              <p class="text-xs sm:text-sm mt-0.5">Bisa muncul karena siswa B sedang tertekan menghadapi jadwal padat atau masalah pribadi.</p>
+            </div>
+          </div>
+          <div class="bg-ivory rounded-2xl p-3.5 border border-tropical/25 text-xs sm:text-sm font-semibold text-tropical">
+            💡 Pelajaran Utama: Jangan langsung menyimpulkan teman marah hanya dari nada datar. Tanyakan dengan hangat: "Kamu kelihatan capek hari ini, baik-baik saja?"
+          </div>`
+      },
+
+      sevenElements: {
+        badge: 'BAGIAN 1 • KONSEP INTI E-BOOK',
+        title: 'Tujuh Unsur Komunikasi Interpersonal',
+        html: `
+          <p class="text-xs sm:text-sm text-forestText">Agar pesan tersampaikan tanpa salah paham, ketujuh unsur berikut selalu bekerja bersama dalam setiap percakapan:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">1. Komunikator (Pengirim)</strong>
+              <p class="text-xs mt-0.5">Individu yang memulai dan menyampaikan pesan, ide, atau perasaan.</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">2. Komunikan (Penerima)</strong>
+              <p class="text-xs mt-0.5">Individu yang menerima, menyimak, dan menafsirkan pesan dari komunikator.</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">3. Pesan (Message)</strong>
+              <p class="text-xs mt-0.5">Isi informasi, pikiran, atau perasaan yang disampaikan (verbal & nonverbal).</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">4. Saluran (Channel)</strong>
+              <p class="text-xs mt-0.5">Media penghantar pesan, seperti tatap muka langsung, suara, atau chat WhatsApp.</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">5. Umpan Balik (Feedback)</strong>
+              <p class="text-xs mt-0.5">Respons atau tanggapan penerima yang menunjukkan apakah pesan dipahami.</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-tropical/20">
+              <strong class="text-tropical">6. Konteks (Context)</strong>
+              <p class="text-xs mt-0.5">Situasi fisik, suasana hati, waktu, dan hubungan yang melatarbelakangi komunikasi.</p>
+            </div>
+          </div>
+          <div class="bg-frangipani/80 p-3.5 rounded-xl border border-tropical/25">
+            <strong class="text-tropicalDark">7. Gangguan (Noise)</strong>
+            <p class="text-xs sm:text-sm mt-0.5">Segala hal yang menghambat penyampaian atau penerimaan pesan, seperti kebisingan kelas, sinyal terputus, atau emosi yang sedang marah.</p>
+          </div>`
+      },
+
+      misinterpreted: {
+        badge: 'BAGIAN 2 • BENTUK KESALAHPAHAMAN',
+        title: '1. Misinterpreted Messages (Salah Tafsir Pesan)',
+        html: `
+          ${modalIllustrations.misunderstanding}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan & Contoh Situasi SMA</h4>
+            <p>Pesan tertulis seperti chat tidak menampilkan ekspresi wajah maupun intonasi suara. Ketika teman membalas panjang lebar lalu hanya dijawab <strong>"Oke"</strong> atau <strong>"Y"</strong>, penerima sering langsung menafsirkannya sebagai sikap dingin atau marah.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-sage/60 p-3.5 rounded-xl border border-tropical/20">
+              <strong class="text-tropical text-xs uppercase">Kemungkinan Penyebab</strong>
+              <p class="text-xs mt-1">Teman sedang terburu-buru masuk kelas, baterai HP hampir habis, atau sedang membantu orang tua di rumah.</p>
+            </div>
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Dampak Jika Dibiarkan</strong>
+              <p class="text-xs mt-1">Muncul rasa kesal sepihak, saling mendiamkan di sekolah, dan renggangnya pertemanan tanpa alasan jelas.</p>
+            </div>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border-l-4 border-tropical">
+            <h4 class="font-display font-bold text-tropical text-xs uppercase mb-1">Cara Klarifikasi Tanpa Menghakimi</h4>
+            <p class="italic text-tropicalDark">"Tadi aku lihat balasanmu singkat banget, lagi sibuk atau buru-buru ya? Semoga aktivitasmu lancar ya!"</p>
+          </div>`
+      },
+
+      hurtfulJokes: {
+        badge: 'BAGIAN 2 • BENTUK KESALAHPAHAMAN',
+        title: '2. Hurtful Jokes (Candaan yang Menyakiti)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan & Contoh Situasi SMA</h4>
+            <p>Candaan sering dipakai untuk mencairkan suasana di kelas. Namun, candaan tentang fisik, nilai ujian, kondisi keluarga, atau kesalahan teman di depan umum bisa membuat teman merasa dipermalukan dan rendah diri.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-sage/60 p-3.5 rounded-xl border border-tropical/20">
+              <strong class="text-tropical text-xs uppercase">Penyebab Salah Tafsir</strong>
+              <p class="text-xs mt-1">Pelaku menganggap "cuma bercanda", sementara penerima sedang sensitif atau merasa harga dirinya dijatuhkan di depan teman-teman.</p>
+            </div>
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Dampak Jika Dibiarkan</strong>
+              <p class="text-xs mt-1">Teman menarik diri dari pergaulan, menyimpan sakit hati, atau membalas dengan sindiran.</p>
+            </div>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border-l-4 border-tropical">
+            <h4 class="font-display font-bold text-tropical text-xs uppercase mb-1">Cara Klarifikasi & Memperbaiki Situasi</h4>
+            <p class="italic text-tropicalDark">"Maaf ya soal candaanku tadi di kelas. Aku nggak bermaksud mempermalukan kamu, aku jadi sadar itu nggak lucu dan menyakiti perasaanmu."</p>
+          </div>`
+      },
+
+      wrongAssumptions: {
+        badge: 'BAGIAN 2 • BENTUK KESALAHPAHAMAN',
+        title: '3. Wrong Assumptions (Asumsi yang Keliru)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan & Contoh Situasi SMA</h4>
+            <p>Asumsi keliru terjadi ketika kita langsung menarik kesimpulan pribadi tanpa mengecek kebenarannya. Misalnya, teman yang biasanya ceria tiba-tiba diam di bangkunya, lalu kita langsung berpikir <em>"Pasti dia marah sama aku."</em></p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-sage/60 p-3.5 rounded-xl border border-tropical/20">
+              <strong class="text-tropical text-xs uppercase">Kemungkinan Penyebab</strong>
+              <p class="text-xs mt-1">Teman mungkin sedang sakit kepala, kurang tidur karena belajar, atau memikirkan urusan keluarga.</p>
+            </div>
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Dampak Jika Dibiarkan</strong>
+              <p class="text-xs mt-1">Kita ikut menjauh dan bersikap dingin sehingga teman yang sebenarnya butuh dukungan malah merasa sendirian.</p>
+            </div>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border-l-4 border-tropical">
+            <h4 class="font-display font-bold text-tropical text-xs uppercase mb-1">Cara Klarifikasi Tanpa Menghakimi</h4>
+            <p class="italic text-tropicalDark">"Aku perhatikan hari ini kamu agak diam dari biasanya. Kamu lagi kurang enak badan atau ada yang lagi dipikirkan?"</p>
+          </div>`
+      },
+
+      unclearComm: {
+        badge: 'BAGIAN 2 • BENTUK KESALAHPAHAMAN',
+        title: '4. Unclear Communication (Komunikasi Tidak Jelas)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan & Contoh Situasi SMA</h4>
+            <p>Pesan yang terlalu singkat, terpotong, atau tidak mencantumkan informasi penting (kapan, di mana, siapa mengerjakan apa) membuat setiap orang menafsirkan hal yang berbeda.</p>
+          </div>
+          <div class="bg-sage/60 p-3.5 rounded-xl border border-tropical/20">
+            <strong class="text-tropical text-xs uppercase">Contoh Nyata Tugas Kelompok</strong>
+            <p class="text-xs sm:text-sm mt-1">Seseorang menulis di grup: <em>"Nanti sore kita kerjain bareng ya."</em> Tanpa jam dan tempat yang jelas, satu teman menunggu jam 3 sore di sekolah, sementara yang lain mengira jam 5 sore lewat Zoom.</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border-l-4 border-tropical">
+            <h4 class="font-display font-bold text-tropical text-xs uppercase mb-1">Cara Klarifikasi & Pesan yang Tepat</h4>
+            <p class="italic text-tropicalDark">"Supaya nggak salah paham, kita pastikan lagi ya: kerja kelompoknya hari ini jam 15.30 WITA di perpustakaan sekolah, betul?"</p>
+          </div>`
+      },
+
+      factAssumptionFeeling: {
+        badge: 'BAGIAN 2 • KETERAMPILAN KOGNITIF',
+        title: 'Memisahkan FACT, ASSUMPTION, dan FEELING',
+        html: `
+          ${modalIllustrations.misunderstanding}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <p>Saat terjadi situasi yang memicu salah paham, otak kita sering mencampuradukkan kenyataan dengan dugaan pribadi. Memilah ketiganya membantu kita merespons dengan lebih tenang dan objektif:</p>
+          </div>
+          <div class="space-y-2.5">
+            <div class="bg-sage/75 p-3.5 rounded-xl border border-tropical/25">
+              <strong class="text-tropical">1. FACT (Fakta Nyata)</strong>
+              <p class="text-xs sm:text-sm mt-0.5">Apa yang benar-benar terlihat atau terdengar secara objektif. <br><em>Contoh: "Chatku sudah centang dua sejak 3 jam lalu dan belum dibalas."</em></p>
+            </div>
+            <div class="bg-frangipani/85 p-3.5 rounded-xl border border-tropical/25">
+              <strong class="text-tropicalDark">2. ASSUMPTION (Asumsi / Dugaan)</strong>
+              <p class="text-xs sm:text-sm mt-0.5">Cerita atau dugaan yang kita buat sendiri di kepala. <strong>Asumsi belum tentu benar!</strong> <br><em>Contoh: "Dia pasti sengaja mengabaikanku atau marah padaku."</em></p>
+            </div>
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-tropicalDark">3. FEELING (Perasaan yang Muncul)</strong>
+              <p class="text-xs sm:text-sm mt-0.5">Emosi yang kita rasakan akibat pikiran tersebut. <br><em>Contoh: "Aku merasa khawatir, bingung, dan sedikit kecewa."</em></p>
+            </div>
+          </div>
+          <div class="bg-ivory rounded-2xl p-3.5 border-l-4 border-tropical text-xs sm:text-sm">
+            <strong>Langkah Praktis:</strong> Sebelum menuduh teman berdasarkan <em>Asumsi</em>, gunakan <em>Fakta</em> untuk bertanya dengan sopan!
+          </div>`
+      },
+
+      mechanicalBarriers: {
+        badge: 'BAGIAN 3 • HAMBATAN KOMUNIKASI',
+        title: '1. Mechanical Barriers (Hambatan Mekanik)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Definisi & Karakteristik</h4>
+            <p><strong>Hambatan mekanik</strong> adalah gangguan yang berasal dari sarana fisik, kondisi lingkungan sekitar, maupun saluran teknis/media yang digunakan untuk berkomunikasi.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi di Lingkungan Sekolah</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Suasana kantin atau kelas yang sangat bising sehingga ucapan teman terdengar keliru.</li>
+              <li>Jaringan internet sekolah/rumah tidak stabil saat diskusi daring.</li>
+              <li>Voice note terputus di tengah kalimat penting atau pesan chat gagal terkirim.</li>
+            </ul>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Cara Mengatasinya</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Pindah ke tempat yang lebih tenang saat membicarakan hal penting.</li>
+              <li>Ulangi kembali poin utama melalui pesan teks jika voice note atau panggilan putus-putus.</li>
+            </ul>
+          </div>`
+      },
+
+      semanticBarriers: {
+        badge: 'BAGIAN 3 • HAMBATAN KOMUNIKASI',
+        title: '2. Semantic Barriers (Hambatan Semantik)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Definisi & Karakteristik</h4>
+            <p><strong>Hambatan semantik</strong> terjadi karena perbedaan pemaknaan terhadap kata, kalimat, istilah, bahasa gaul, atau ungkapan antara pengirim dan penerima pesan.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi di Sekolah</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Kata <strong>"terserah kamu"</strong> yang diucapkan saat kesal justru dianggap benar-benar membebaskan pilihan oleh teman.</li>
+              <li>Penggunaan sindiran halus yang ditangkap berbeda oleh lawan bicara.</li>
+              <li>Istilah atau bahasa gaul tertentu yang tidak dipahami semua anggota kelompok.</li>
+            </ul>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Cara Mengatasinya</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Gunakan bahasa yang lugas, jujur, dan mudah dipahami bersama.</li>
+              <li>Hindari sindiran; sampaikan langsung apa yang diharapkan atau diinginkan.</li>
+            </ul>
+          </div>`
+      },
+
+      humanBarriers: {
+        badge: 'BAGIAN 3 • HAMBATAN KOMUNIKASI',
+        title: '3. Human Barriers (Hambatan Manusiawi)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Definisi & Karakteristik</h4>
+            <p><strong>Hambatan manusiawi</strong> berasal dari faktor internal individu, seperti kondisi emosi, sikap, prasangka, pengalaman masa lalu, dan rasa percaya diri.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Situasi di Sekolah</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Berbicara saat emosi marah atau kecewa sehingga kata-kata terdengar menyerang.</li>
+              <li>Prasangka negatif terhadap teman sebelum mendengar penjelasannya.</li>
+              <li>Takut ditolak kelompok atau kurang percaya diri sehingga memilih diam meski tidak setuju.</li>
+            </ul>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Cara Mengatasinya</h4>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li>Tenangkan diri sejenak saat emosi memuncak sebelum merespons pesan.</li>
+              <li>Latih keberanian menyampaikan pendapat dengan sopan dan terbuka terhadap sudut pandang teman.</li>
+            </ul>
+          </div>`
+      },
+
+      keyOpenness: {
+        badge: 'BAGIAN 4 • KUNCI KOMUNIKASI #1',
+        title: 'Openness — Be Honest! (Keterbukaan)',
+        html: `
+          ${modalIllustrations.fiveKeys}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Pengertian & Ciri Penerapan</h4>
+            <p><strong>Keterbukaan</strong> adalah kesediaan untuk mengungkapkan pikiran, perasaan, dan kebutuhan secara jujur serta terbuka menerima masukan atau sudut pandang orang lain tanpa defensif.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Kalimat yang Dapat Digunakan</h4>
+            <p class="italic text-tropicalDark font-medium">"Aku sebenarnya kurang nyaman ketika ceritaku dibagikan kepada orang lain. Lain kali aku harap itu cukup di antara kita saja ya."</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-rose-700 mb-1">Hal yang Perlu Dihindari</h4>
+            <p class="text-xs sm:text-sm">Memendam rasa tidak nyaman lalu membicarakannya di belakang teman, atau bersikap terlalu tertutup sampai teman tidak tahu batas privasimu.</p>
+          </div>`
+      },
+
+      keyEmpathy: {
+        badge: 'BAGIAN 4 • KUNCI KOMUNIKASI #2',
+        title: 'Empathy — Understand Others! (Empati)',
+        html: `
+          ${modalIllustrations.fiveKeys}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Pengertian & Ciri Penerapan</h4>
+            <p><strong>Empati</strong> adalah kemampuan merasakan dan memahami situasi dari sudut pandang teman tanpa menghakimi atau meremehkan masalah yang sedang dihadapinya.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Kalimat yang Dapat Digunakan</h4>
+            <p class="italic text-tropicalDark font-medium">"Aku bisa memahami kenapa kamu merasa kecewa setelah berusaha keras untuk presentasi tadi. Mau cerita lebih lanjut?"</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-rose-700 mb-1">Hal yang Perlu Dihindari</h4>
+            <p class="text-xs sm:text-sm">Membandingkan masalah teman dengan ucapan seperti <em>"Ah, gitu aja sedih, aku malah lebih parah!"</em></p>
+          </div>`
+      },
+
+      keySupportiveness: {
+        badge: 'BAGIAN 4 • KUNCI KOMUNIKASI #3',
+        title: 'Supportiveness — Make Others Feel Safe! (Sikap Mendukung)',
+        html: `
+          ${modalIllustrations.fiveKeys}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Pengertian & Ciri Penerapan</h4>
+            <p><strong>Sikap mendukung</strong> berarti menghadirkan suasana komunikasi yang aman, hangat, dan tidak menghakimi sehingga teman berani bercerita tanpa takut ditertawakan.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Kalimat yang Dapat Digunakan</h4>
+            <p class="italic text-tropicalDark font-medium">"Aku mau mendengarkan ceritamu. Kamu ingin aku mendengarkan saja atau membantu mencari solusi?"</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-rose-700 mb-1">Hal yang Perlu Dihindari</h4>
+            <p class="text-xs sm:text-sm">Menyalahkan teman saat ia sedang bercerita atau menyebarkan keluh kesahnya kepada orang lain.</p>
+          </div>`
+      },
+
+      keyPositiveness: {
+        badge: 'BAGIAN 4 • KUNCI KOMUNIKASI #4',
+        title: 'Positiveness — Choose Kind Words! (Sikap Positif)',
+        html: `
+          ${modalIllustrations.fiveKeys}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Pengertian & Ciri Penerapan</h4>
+            <p><strong>Sikap positif</strong> ditunjukkan dengan memilih kata-kata yang santun, menghargai usaha teman, serta menyampaikan kritik atau perbedaan pendapat secara membangun.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Kalimat yang Dapat Digunakan</h4>
+            <p class="italic text-tropicalDark font-medium">"Terima kasih sudah menjelaskan dari sisi kamu. Sekarang aku lebih memahami maksudmu."</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-rose-700 mb-1">Hal yang Perlu Dihindari</h4>
+            <p class="text-xs sm:text-sm">Menggunakan kata-kata kasar, merendahkan kemampuan teman, atau membiasakan sindiran sinis.</p>
+          </div>`
+      },
+
+      keyEquality: {
+        badge: 'BAGIAN 4 • KUNCI KOMUNIKASI #5',
+        title: 'Equality — Everyone Deserves to Be Heard! (Kesetaraan)',
+        html: `
+          ${modalIllustrations.fiveKeys}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Pengertian & Ciri Penerapan</h4>
+            <p><strong>Kesetaraan</strong> berarti memandang setiap teman memiliki hak dan nilai yang sama untuk berbicara, didengarkan, dan dihargai pendapatnya dalam pertemanan maupun kerja kelompok.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Contoh Kalimat yang Dapat Digunakan</h4>
+            <p class="italic text-tropicalDark font-medium">"Aku sudah menyampaikan pendapatku. Sekarang aku ingin mendengar pendapatmu juga supaya keputusan kita adil."</p>
+          </div>
+          <div class="bg-ivory rounded-2xl p-4 border border-blush">
+            <h4 class="font-display font-bold text-rose-700 mb-1">Hal yang Perlu Dihindari</h4>
+            <p class="text-xs sm:text-sm">Mendominasi seluruh percakapan, memotong ucapan teman yang pendiam, atau menganggap pendapat sendiri paling benar.</p>
+          </div>`
+      },
+
+      activeListening: {
+        badge: 'BAGIAN 5 • KETERAMPILAN PRAKTIS #1',
+        title: 'Active Listening (Mendengarkan Aktif)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Penjelasan & Tahapan Penerapan</h4>
+            <p>Mendengarkan aktif bukan sekadar diam menunggu giliran bicara, melainkan menyimak secara utuh isi pesan dan emosi teman:</p>
+            <ol class="list-decimal pl-5 mt-2 space-y-1 text-xs sm:text-sm">
+              <li><strong>Fokus penuh:</strong> Letakkan ponsel dan tatap lawan bicara.</li>
+              <li><strong>Jangan memotong:</strong> Biarkan teman menyelesaikan kalimatnya.</li>
+              <li><strong>Ajukan pertanyaan terbuka:</strong> Seperti <em>"Apa yang membuatmu merasa begitu?"</em></li>
+              <li><strong>Ulangi inti pesan (paraphrasing):</strong> Pastikan pemahaman kita sama dengan maksudnya.</li>
+            </ol>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Respons Kurang Tepat</strong>
+              <p class="text-xs mt-1 italic">"Udah lah, jangan lebay. Gitu doang kok dipermasalahin."</p>
+            </div>
+            <div class="bg-sage/70 p-3.5 rounded-xl border border-tropical/25">
+              <strong class="text-tropical text-xs uppercase">Respons Lebih Baik</strong>
+              <p class="text-xs mt-1 italic">"Jadi kamu merasa kecewa karena tidak dilibatkan dalam keputusan kelompok, begitu?"</p>
+            </div>
+          </div>`
+      },
+
+      assertiveComm: {
+        badge: 'BAGIAN 5 • KETERAMPILAN PRAKTIS #2',
+        title: 'Assertive Communication (Komunikasi Asertif)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Perbandingan Tiga Gaya Komunikasi</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm mt-1">
+              <li><strong>1. Passive:</strong> Memendam perasaan dan kebutuhan diri sendiri karena takut menyinggung orang lain (akhirnya lelah batin).</li>
+              <li><strong>2. Aggressive:</strong> Memaksakan kehendak dengan membentak, menyindir, atau merendahkan orang lain (merusak hubungan).</li>
+              <li><strong>3. Assertive:</strong> Menyampaikan perasaan dan kebutuhan secara jujur, jelas, dan tegas dengan tetap menghormati hak orang lain.</li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Respons Agresif (Kurang Tepat)</strong>
+              <p class="text-xs mt-1 italic">"Kamu tuh nggak punya etika banget sih! Main upload fotoku sembarangan!"</p>
+            </div>
+            <div class="bg-sage/70 p-3.5 rounded-xl border border-tropical/25">
+              <strong class="text-tropical text-xs uppercase">Respons Asertif (Lebih Baik)</strong>
+              <p class="text-xs mt-1 italic">"Saat kamu membagikan fotoku tanpa izin, aku merasa tidak nyaman. Aku ingin kamu meminta izin terlebih dahulu."</p>
+            </div>
+          </div>`
+      },
+
+      clarificationChecking: {
+        badge: 'BAGIAN 5 • KETERAMPILAN PRAKTIS #3',
+        title: 'Clarification & Fact Checking (Klarifikasi Pesan)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">5 Langkah Klarifikasi Sebelum Menyimpulkan</h4>
+            <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm">
+              <li><strong>Kenali fakta:</strong> Apa kejadian sebenarnya tanpa tambahan cerita?</li>
+              <li><strong>Pisahkan asumsi:</strong> Sadari mana dugaan pribadi kita.</li>
+              <li><strong>Sadari perasaan:</strong> Akui jika kita sedang bingung atau khawatir.</li>
+              <li><strong>Ajukan pertanyaan netral:</strong> Bertanya tanpa nada menuduh.</li>
+              <li><strong>Pastikan kembali pemahaman:</strong> Konfirmasi jawaban teman.</li>
+            </ol>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-ivory p-3.5 rounded-xl border border-blush">
+              <strong class="text-rose-700 text-xs uppercase">Respons Menuduh</strong>
+              <p class="text-xs mt-1 italic">"Kamu sengaja nggak mau ikut kerja kelompok ya makanya jawabannya ngambang?"</p>
+            </div>
+            <div class="bg-sage/70 p-3.5 rounded-xl border border-tropical/25">
+              <strong class="text-tropical text-xs uppercase">Respons Klarifikasi Netral</strong>
+              <p class="text-xs mt-1 italic">"Aku ingin memastikan maksud pesanmu tadi. Apakah kamu memang belum bisa memastikan jadwalnya?"</p>
+            </div>
+          </div>`
+      },
+
+      emotionalRegulation: {
+        badge: 'BAGIAN 5 • KETERAMPILAN PRAKTIS #4',
+        title: 'Emotional Regulation & Conflict Resolution',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Tahapan Mengelola Emosi & Menyelesaikan Konflik</h4>
+            <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm">
+              <li><strong>Kenali emosi yang muncul:</strong> Sadari saat hati mulai marah, tersinggung, atau kecewa.</li>
+              <li><strong>Ambil jeda (pause):</strong> Tarik napas dalam dan tunda membalas pesan saat emosi masih panas.</li>
+              <li><strong>Sampaikan perasaan dengan jelas:</strong> Gunakan kalimat "Aku merasa..." bukan "Kamu selalu...".</li>
+              <li><strong>Dengarkan sudut pandang teman:</strong> Beri ruang teman menjelaskan versinya.</li>
+              <li><strong>Temukan win-win solution:</strong> Cari kesepakatan yang adil bagi kedua belah pihak.</li>
+            </ol>
+          </div>
+          <div class="bg-sage/70 rounded-2xl p-4 border border-tropical/25">
+            <h4 class="font-display font-bold text-tropical text-xs uppercase mb-1">Contoh Dialog Mengambil Jeda yang Sehat</h4>
+            <p class="italic text-tropicalDark text-xs sm:text-sm">"Aku sedang merasa kesal dan takut mengatakan sesuatu yang menyakitimu. Aku butuh waktu sebentar untuk menenangkan diri. Bisakah kita membicarakannya lagi nanti?"</p>
+          </div>`
+      },
+
+      conflictResolution: {
+        badge: 'BAGIAN 5 • DIALOG PENYELESAIAN KONFLIK',
+        title: 'Menyelesaikan Kesalahpahaman Secara Konstruktif',
+        html: `
+          ${modalIllustrations.chatTalk}
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Konflik Itu Wajar dalam Pertemanan</h4>
+            <p>Perbedaan pendapat dan salah paham adalah hal alami dalam pertemanan SMA. Yang menentukan kualitas persahabatan bukanlah tidak pernah berbeda pendapat, melainkan bagaimana cara kita membicarakannya kembali dengan kepala dingin dan saling menghargai.</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20 text-xs sm:text-sm space-y-1.5">
+            <p><strong>1. Fokus pada masalahnya, bukan menyerang pribadi teman.</strong></p>
+            <p><strong>2. Bicarakan secara langsung atau di ruang pribadi, bukan menyindir di story media sosial.</strong></p>
+            <p><strong>3. Sepakati langkah ke depan agar kejadian serupa tidak terulang.</strong></p>
+          </div>`
+      },
+
+      healthyHabits: {
+        badge: 'BAGIAN 6 • KEBIASAAN POSITIF',
+        title: 'Healthy Communication Habits (Kebiasaan Komunikasi Sehat)',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-2">5 Kebiasaan Kecil yang Menguatkan Pertemanan SMA:</h4>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li class="bg-sage/55 p-2.5 rounded-xl"><strong>1. Mendengarkan dengan tulus:</strong> Menghargai cerita teman tanpa sibuk memotong atau bermain gadget.</li>
+              <li class="bg-ivory p-2.5 rounded-xl border border-blush"><strong>2. Menjaga rahasia & kepercayaan:</strong> Tidak menyebarkan curhatan atau aib teman ke orang lain.</li>
+              <li class="bg-sage/55 p-2.5 rounded-xl"><strong>3. Menggunakan bahasa yang sopan:</strong> Tetap santun bahkan saat sedang bercanda atau berbeda pendapat.</li>
+              <li class="bg-ivory p-2.5 rounded-xl border border-blush"><strong>4. Menghormati batas pribadi (boundaries):</strong> Meminta izin sebelum meminjam barang, mengunggah foto, atau masuk ke ranah pribadi teman.</li>
+              <li class="bg-sage/55 p-2.5 rounded-xl"><strong>5. Memberi kesempatan berbicara:</strong> Memastikan semua teman dalam lingkaran pertemanan merasa didengar dan dihargai.</li>
+            </ul>
+          </div>`
+      },
+
+      askForHelp: {
+        badge: 'BAGIAN 6 • PERLINDUNGAN & KESELAMATAN DIRI',
+        title: 'When Should You Ask for Help? (Kapan Harus Meminta Bantuan?)',
+        html: `
+          ${modalIllustrations.safetyShield}
+          <div class="bg-ivory rounded-2xl p-4 border-2 border-blush">
+            <h4 class="font-display font-bold text-tropical mb-1">Keselamatan Dirimu Adalah Prioritas Utama!</h4>
+            <p>Komunikasi interpersonal efektif berlaku dalam hubungan yang saling menghormati. Namun, apabila sebuah konflik atau interaksi sudah melewati batas aman dan melibatkan:</p>
+            <ul class="list-disc pl-5 mt-2 space-y-1 font-semibold text-tropicalDark text-xs sm:text-sm">
+              <li>Ancaman atau intimidasi</li>
+              <li>Kekerasan fisik maupun verbal</li>
+              <li>Perundungan (bullying / cyberbullying)</li>
+              <li>Pemaksaan kehendak</li>
+              <li>Pelanggaran privasi (seperti penyebaran foto atau data pribadi tanpa izin)</li>
+            </ul>
+          </div>
+          <div class="bg-sage/75 rounded-2xl p-4 border border-tropical/30">
+            <h4 class="font-display font-bold text-tropical mb-1">Segera Cari Bantuan Pihak Tepercaya:</h4>
+            <p class="text-xs sm:text-sm">Jangan hadapi sendirian. Segera ceritakan dan minta pendampingan kepada <strong>Guru Bimbingan dan Konseling (Guru BK)</strong>, <strong>Wali Kelas</strong>, <strong>Orang Tua</strong>, atau <strong>Pihak Sekolah</strong>. Mengutamakan keselamatan diri jauh lebih penting daripada mempertahankan percakapan atau pertemanan yang tidak aman.</p>
+          </div>`
+      },
+
+      references: {
+        badge: 'REFERENSI & SUMBER MATERI',
+        title: 'Sumber Materi & Daftar Pustaka E-Book',
+        html: `
+          <div class="bg-ivory rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-1">Sumber Utama Pembelajaran</h4>
+            <p class="text-xs sm:text-sm">Seluruh konsep, istilah, dan contoh edukasi dalam poster infografis interaktif ini disusun berdasarkan e-book pembelajaran Bimbingan dan Konseling berjudul <strong>"Cegah Kesalahpahaman dengan Paham Berkomunikasi"</strong> karya <strong>I Gusti Agung Ayu Dev Indreswari</strong> (Program Studi Bimbingan dan Konseling, Universitas Pendidikan Ganesha).</p>
+          </div>
+          <div class="bg-sage/60 rounded-2xl p-4 border border-tropical/20">
+            <h4 class="font-display font-bold text-tropical mb-2">Referensi Ilmiah dalam E-Book:</h4>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-forestText">
+              <li>• <strong>Bara (2024).</strong></li>
+              <li>• <strong>Putra, Syalsabila, dan Purwandari (2024).</strong></li>
+              <li>• <strong>Salakay dan Nahuway (2022).</strong></li>
+              <li>• <strong>Yudhisthira dan Trihastuti (2023).</strong></li>
+            </ul>
+          </div>`
+      }
+    };
+
+    const modalOverlay = document.getElementById('info-modal');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    let lastFocusedElement = null;
+
+    function openModal(topicKey) {
+      const data = modalContentMap[topicKey];
+      if (!data) return;
+
+      lastFocusedElement = document.activeElement;
+      modalBadge.textContent = data.badge;
+      modalTitle.textContent = data.title;
+      modalBody.innerHTML = data.html;
+      modalBody.scrollTop = 0;
+
+      modalOverlay.classList.remove('modal-hidden');
+      modalOverlay.classList.add('modal-visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('modal-visible');
+      modalOverlay.classList.add('modal-hidden');
+      document.body.style.overflow = '';
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target === modalOverlay) {
+        closeModal();
+      }
+    }
+
+    // Keyboard support: Escape closes modal, Enter/Space activates clickable cards
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modalOverlay.classList.contains('modal-visible')) {
+        closeModal();
+      }
+      if ((event.key === 'Enter' || event.key === ' ') && document.activeElement && document.activeElement.classList.contains('clickable-item') && document.activeElement.tagName !== 'BUTTON') {
+        event.preventDefault();
+        document.activeElement.click();
+      }
+    });
+  </script>
+</body>
+</html>
